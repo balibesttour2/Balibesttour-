@@ -1,0 +1,8 @@
+{
+  "name": "Bali Best Tour Official Website",
+  "description": "Website travel agency OFFicial Website Version original",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
