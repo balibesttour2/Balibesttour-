@@ -9,6 +9,7 @@ import { Language, TourPackage } from './types';
 // Code-split secondary routes to shrink initial mobile JavaScript bundle
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const PackagesPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage })));
+const NusaPenidaPage = lazy(() => import('./pages/NusaPenidaPage').then((m) => ({ default: m.NusaPenidaPage })));
 const HoneymoonPage = lazy(() => import('./pages/HoneymoonPage').then((m) => ({ default: m.HoneymoonPage })));
 const CarCharterPage = lazy(() => import('./pages/CarCharterPage').then((m) => ({ default: m.CarCharterPage })));
 const PackageDetailPage = lazy(() => import('./pages/PackageDetailPage').then((m) => ({ default: m.PackageDetailPage })));
@@ -65,6 +66,15 @@ export default function App() {
                 path="/paket"
                 element={
                   <PackagesPage
+                    currentLanguage={currentLanguage}
+                    packages={TOUR_PACKAGES}
+                  />
+                }
+              />
+              <Route
+                path="/paket-nusa-penida"
+                element={
+                  <NusaPenidaPage
                     currentLanguage={currentLanguage}
                     packages={TOUR_PACKAGES}
                   />

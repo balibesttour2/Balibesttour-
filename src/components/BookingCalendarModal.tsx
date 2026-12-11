@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { TourPackage, Language } from '../types';
 import { COMPANY_INFO } from '../data/packages';
 import { getOptimizedCloudinaryUrl } from '../utils/cloudinary';
+import { formatPackagePrice } from '../utils/price';
 import {
   Calendar as CalendarIcon,
   Users,
@@ -146,12 +147,23 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
     return Math.max(1, Math.ceil(effectiveGuestCount / 5));
   }, [effectiveGuestCount, pkg.isHoneymoon]);
 
-  const totalUsdPrice = useMemo(() => {
+  const totalPrice = useMemo(() => {
+    if (pkg.isNusaPenida) {
+      return pkg.priceOnRequest ? 0 : pkg.price * effectiveGuestCount;
+    }
     if (isAllInTier && pkg.allInPrice) {
       return Math.round((pkg.allInPrice / 2) * effectiveGuestCount);
     }
     return pkg.price * carsNeeded;
-  }, [pkg.price, pkg.allInPrice, isAllInTier, carsNeeded, effectiveGuestCount]);
+  }, [pkg.isNusaPenida, pkg.priceOnRequest, pkg.price, pkg.allInPrice, isAllInTier, carsNeeded, effectiveGuestCount]);
+
+  const formattedTotalPrice = pkg.priceOnRequest
+    ? formatPackagePrice(pkg, currentLanguage)
+    : formatPackagePrice(pkg, currentLanguage, totalPrice);
+
+  const formattedTotalPriceEn = pkg.priceOnRequest
+    ? 'Best Rate Inquiry (Please quote via WhatsApp)'
+    : formatPackagePrice(pkg, 'en', totalPrice);
 
   // Formatted Date String
   const formattedStartingDate = useMemo(() => {
@@ -191,11 +203,15 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
     const packageTitle = pkg.titleEn || pkg.title;
     const packageDuration = pkg.durationEn || pkg.duration;
 
-    const rateSummary = pkg.isHoneymoon
-      ? `USD $${totalUsdPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
-      : isAllInTier
-        ? `USD $${totalUsdPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
-        : `USD $${totalUsdPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''} up to 10 hours, includes mineral water)`;
+    const rateSummary = pkg.isNusaPenida
+      ? (pkg.priceOnRequest
+          ? `${formattedTotalPriceEn} (${effectiveGuestCount} person(s), All-In FastBoat, Lunch & Mineral Water)`
+          : `${formattedTotalPriceEn} (${formatPackagePrice(pkg, 'en')} x ${effectiveGuestCount} pax, All-In FastBoat, Lunch & Mineral Water)`)
+      : pkg.isHoneymoon
+        ? `USD $${totalPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
+        : isAllInTier
+          ? `USD $${totalPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
+          : `USD $${totalPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''} up to 10 hours, includes mineral water)`;
 
     const waText = encodeURIComponent(
       `*BALI TOUR RESERVATION - BALIBESTTOUR*\n\n` +
@@ -204,11 +220,11 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
       `📅 *Tour Date:* ${fullFormattedDate}\n` +
       `👤 *Lead Guest Name:* ${guestName}\n` +
       `📱 *WhatsApp:* ${whatsappNumber}\n` +
-      `👥 *Number of Guests:* ${effectiveGuestCount} Person(s)${pkg.isHoneymoon || isAllInTier ? '' : ` (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})`}\n` +
+      `👥 *Number of Guests:* ${effectiveGuestCount} Person(s)${pkg.isHoneymoon || isAllInTier || pkg.isNusaPenida ? '' : ` (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})`}\n` +
       `📍 *Pickup Location / Hotel:* ${pickupLocation}\n` +
       `💰 *Estimated Total:* ${rateSummary}\n` +
       (specialNotes ? `📝 *Special Requests:* ${specialNotes}\n\n` : `\n`) +
-      `Please check driver availability and confirm this reservation. Thank you!`
+      `Please check availability and confirm this reservation. Thank you!`
     );
 
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${waText}`, '_blank');
@@ -466,9 +482,13 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                     <div className="text-[11px] text-neutral-500">
                       {pkg.isHoneymoon
                         ? (isId ? `Harga paket per 2 orang (${pkg.priceNote})` : `Package rate per 2 persons (${pkg.priceNoteEn})`)
-                        : isAllInTier
-                          ? (isId ? 'Minimal 2 orang (Include Ticket & Mineral Water)' : 'Minimum 2 persons (Includes Ticket & Mineral Water)')
-                          : (isId ? 'Kapasitas s.d 5 orang per 1 mobil privat' : 'Capacity up to 5 persons per 1 private car')}
+                        : pkg.isNusaPenida
+                          ? (pkg.priceOnRequest
+                              ? (isId ? 'Harga spesial per pax (FastBoat PP, Makan Siang & Air Mineral)' : 'Special rate per pax (Return FastBoat, Lunch & Mineral Water)')
+                              : (isId ? `${formatPackagePrice(pkg, currentLanguage)} / pax (All-In FastBoat, Lunch & Air Mineral)` : `${formatPackagePrice(pkg, currentLanguage)} / pax (All-In FastBoat, Lunch & Mineral Water)`))
+                          : isAllInTier
+                            ? (isId ? 'Minimal 2 orang (Include Ticket & Mineral Water)' : 'Minimum 2 persons (Includes Ticket & Mineral Water)')
+                            : (isId ? 'Kapasitas s.d 5 orang per 1 mobil privat' : 'Capacity up to 5 persons per 1 private car')}
                     </div>
                   </div>
 
@@ -572,14 +592,16 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                 <span>
                   {pkg.isHoneymoon
                     ? (isId ? `${effectiveGuestCount} org (3 Hari)` : `${effectiveGuestCount} guests (3 Days)`)
-                    : isAllInTier
-                      ? (isId ? `${effectiveGuestCount} org (Inc. Ticket)` : `${effectiveGuestCount} pax (Inc. Ticket)`)
-                      : `${effectiveGuestCount} org (${carsNeeded} mobil AC)`}
+                    : pkg.isNusaPenida
+                      ? `${effectiveGuestCount} pax (All-In FastBoat)`
+                      : isAllInTier
+                        ? (isId ? `${effectiveGuestCount} org (Inc. Ticket)` : `${effectiveGuestCount} pax (Inc. Ticket)`)
+                        : `${effectiveGuestCount} org (${carsNeeded} mobil AC)`}
                 </span>
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-neutral-400 mr-1">Total:</span>
-                <strong className="text-base text-neutral-900 font-extrabold">USD ${totalUsdPrice}</strong>
+                <strong className="text-base text-neutral-900 font-extrabold">{formattedTotalPrice}</strong>
               </div>
             </div>
 
@@ -643,10 +665,19 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                 <span className="text-neutral-400">{isId ? 'Peserta:' : 'Guests:'}</span>
                 <span className="font-semibold text-white">{effectiveGuestCount} {isId ? 'Orang' : 'Guests'}</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-neutral-400">{isId ? 'Mobil Privat:' : 'Private Car:'}</span>
-                <span className="font-semibold text-white">{carsNeeded} {isId ? 'Mobil AC' : 'Car'}</span>
-              </div>
+              {pkg.isNusaPenida ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-400">{isId ? 'Transport:' : 'Transport:'}</span>
+                  <span className="font-semibold text-white">
+                    {pkg.id === 'nusa-penida-snorkeling' ? 'FastBoat PP + Boat' : 'FastBoat PP + Private Car'}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-400">{isId ? 'Mobil Privat:' : 'Private Car:'}</span>
+                  <span className="font-semibold text-white">{carsNeeded} {isId ? 'Mobil AC' : 'Car'}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <span className="text-neutral-400">{isId ? 'Durasi:' : 'Duration:'}</span>
                 <span className="font-semibold text-white">{isId ? pkg.duration : pkg.durationEn}</span>
@@ -658,13 +689,19 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
               <div className="font-bold text-emerald-200 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>
-                  {isAllInTier
-                    ? 'Private AC Car, Tickets & Mineral Water'
-                    : 'Private AC Car, Driver, BBM & Mineral Water'}
+                  {pkg.isNusaPenida
+                    ? 'Return FastBoat, Lunch, Tickets & Mineral Water'
+                    : isAllInTier
+                      ? 'Private AC Car, Tickets & Mineral Water'
+                      : 'Private AC Car, Driver, BBM & Mineral Water'}
                 </span>
               </div>
               <p className="text-emerald-400/90 text-[10px]">
-                Hotel/villa pick-up & drop-off included.
+                {pkg.isNusaPenida
+                  ? (pkg.id === 'nusa-penida-snorkeling' || pkg.id === 'nusa-penida-special-snorkeling'
+                      ? 'Snorkeling gear, insurance & documentation included.'
+                      : 'Hotel/villa pick-up, FastBoat & insurance included.')
+                  : 'Hotel/villa pick-up & drop-off included.'}
               </p>
             </div>
           </div>
@@ -675,14 +712,18 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
               {isId ? 'Total Biaya' : 'Total Rate'}
             </span>
             <div className="text-2xl font-extrabold text-amber-400">
-              USD ${totalUsdPrice}
+              {formattedTotalPrice}
             </div>
             <p className="text-[10px] text-neutral-400 mt-0.5">
               {pkg.isHoneymoon
                 ? (isId ? `(3 Hari • ${pkg.priceNote})` : `(3 Days • ${pkg.priceNoteEn})`)
-                : isAllInTier
-                  ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Ticket Included)`)
-                  : (isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`)}
+                : pkg.isNusaPenida
+                  ? (pkg.priceOnRequest
+                      ? (isId ? 'Konsultasi harga terbaik via WhatsApp' : 'Confirm best rate via WhatsApp')
+                      : `(${effectiveGuestCount} pax • ${formatPackagePrice(pkg, currentLanguage)} / pax)`)
+                  : isAllInTier
+                    ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Ticket Included)`)
+                    : (isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`)}
             </p>
 
             {/* Desktop Sidebar Action Button */}

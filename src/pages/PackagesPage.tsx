@@ -5,6 +5,7 @@ import { Language, TourPackage } from '../types';
 import { CARS } from '../data/cars';
 import { COMPANY_INFO } from '../data/packages';
 import { getOptimizedCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
+import { formatPackagePrice } from '../utils/price';
 import {
   Star,
   Clock,
@@ -28,12 +29,13 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
   packages,
 }) => {
   const isId = currentLanguage === 'id';
-  const [activeCategory, setActiveCategory] = useState<'all' | 'tour' | 'honeymoon'>('all');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'tour' | 'nusa-penida' | 'honeymoon'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const filteredPackages = useMemo(() => {
     return packages.filter((pkg) => {
-      if (activeCategory === 'tour' && pkg.isHoneymoon) return false;
+      if (activeCategory === 'tour' && (pkg.isHoneymoon || pkg.isNusaPenida)) return false;
+      if (activeCategory === 'nusa-penida' && !pkg.isNusaPenida) return false;
       if (activeCategory === 'honeymoon' && !pkg.isHoneymoon) return false;
       if (!searchQuery.trim()) return true;
       const query = searchQuery.toLowerCase();
@@ -85,6 +87,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             </button>
             <button
               type="button"
+              onClick={() => setActiveCategory('nusa-penida')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeCategory === 'nusa-penida'
+                  ? 'bg-sky-600 text-white shadow-sm'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              Nusa Penida
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveCategory('honeymoon')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeCategory === 'honeymoon'
@@ -120,7 +133,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 <Link to={`/paket/${pkg.id}`} className="block relative h-48 sm:h-52 w-full overflow-hidden bg-neutral-100 group">
                   <img
                     src={getOptimizedCloudinaryUrl(pkg.image, { width: 600 })}
-                    srcSet={getCloudinarySrcSet(pkg.image, [360, 480, 640])}
+                    srcSet={pkg.image.includes('res.cloudinary.com') ? getCloudinarySrcSet(pkg.image, [360, 480, 640]) : undefined}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     alt={pkg.title}
                     width="400"
@@ -155,7 +168,11 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   </p>
                   <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>{isId ? 'Termasuk AC, BBM & Air Mineral' : 'Includes AC Car, Fuel & Mineral Water'}</span>
+                    <span>
+                      {pkg.isNusaPenida
+                        ? (isId ? 'FastBoat PP, Lunch & Air Mineral' : 'Return FastBoat, Lunch & Mineral Water')
+                        : (isId ? 'Termasuk AC, BBM & Air Mineral' : 'Includes AC Car, Fuel & Mineral Water')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -164,13 +181,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   <span className="text-[10px] text-neutral-500 block">
                     {pkg.isHoneymoon
                       ? (isId ? 'Harga Couple' : 'Couple Rate')
-                      : (isId ? 'Harga Private' : 'Private Rate')}
+                      : pkg.isNusaPenida
+                        ? 'All-In FastBoat'
+                        : (isId ? 'Harga Private' : 'Private Rate')}
                   </span>
                   <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
-                    USD ${pkg.price}{' '}
-                    <span className="text-[10px] text-neutral-500 font-normal">
-                      {isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car'}
-                    </span>
+                    {formatPackagePrice(pkg, currentLanguage)}{' '}
+                    {!pkg.priceOnRequest && (
+                      <span className="text-[10px] text-neutral-500 font-normal">
+                        {isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car'}
+                      </span>
+                    )}
                   </div>
                   {pkg.allInPrice && (
                     <div className="text-[10px] font-bold text-amber-700 mt-0.5">

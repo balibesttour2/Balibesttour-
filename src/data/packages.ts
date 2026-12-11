@@ -751,10 +751,359 @@ export const TOUR_PACKAGES: TourPackage[] = [
       { time: 'Day 2 — North Bali', activity: 'Lovina • Banyumala Waterfall • Ulun Danu (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Lovina • Banyumala Waterfall • Ulun Danu (includes private AC car, driver, fuel & mineral water)' },
       { time: 'Day 3 — Watersport, Kecak & Spa', activity: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage 1 Hour (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage 1 Hour (includes private AC car, driver, fuel & mineral water)' }
     ]
+  },
+  {
+    id: 'nusa-penida-west',
+    category: 'nusa-penida',
+    isNusaPenida: true,
+    currency: 'IDR',
+    title: 'NUSA PENIDA — WEST TRIP',
+    titleEn: 'NUSA PENIDA — WEST TRIP',
+    tag: 'Nusa Penida • West Trip (4 Points)',
+    duration: 'Depart 07.30 / 08.30 • Back 16.00 / 16.30',
+    durationEn: 'Depart 07.30 / 08.30 • Back 16.00 / 16.30',
+    price: 1200000,
+    priceFormatted: 'IDR 1.200.000',
+    priceNote: '/ pax (All-In FastBoat & Lunch)',
+    priceNoteEn: '/ pax (All-In FastBoat & Lunch)',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'PAKET NUSA PENIDA WEST TRIP',
+    rateLabelEn: 'NUSA PENIDA WEST TRIP RATE',
+    rating: 5.0,
+    reviewsCount: 342,
+    image: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767095/perfect-view-kelingking-beach-nusa-penida-island-indonesia-scaled_h8ni6e.webp',
+    galleryImages: [
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767095/perfect-view-kelingking-beach-nusa-penida-island-indonesia-scaled_h8ni6e.webp',
+      'https://images.unsplash.com/photo-1574140730141-3023d07a0bc0?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1750600795910-850501bf712c?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Jelajahi 4 spot ikonik Nusa Penida bagian Barat: Kelingking Beach, Broken Beach, Angel\'s Billabong, dan Crystal Bay. Sudah termasuk antar-jemput hotel, tiket FastBoat PP, mobil AC privat + driver, makan siang restoran (A\'la Carte), tiket masuk, retribusi, asuransi FastBoat, dan air mineral.',
+    descriptionEn: 'Explore the 4 iconic highlights of West Nusa Penida: Kelingking Beach, Broken Beach, Angel\'s Billabong, and Crystal Bay. Includes Bali hotel pick-up & drop-off, return FastBoat tickets, private AC car + driver, A\'la Carte restaurant lunch, entrance & retribution fees, FastBoat insurance, and mineral water.',
+    destinations: [
+      'Kelingking Beach',
+      'Broken Beach',
+      'Angel\'s Billabong',
+      'Crystal Bay'
+    ],
+    inclusions: [
+      'Pick up & Drop Hotel (Bali)',
+      'Return Ticket FastBoat & Insurance FastBoat',
+      'Private Car + Driver (Nusa Penida Island Tour 4 Point)',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee, Retribution Ticket & Entrance Ticket Destinations',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    inclusionsEn: [
+      'Hotel Pick-up & Drop-off (Bali)',
+      'Return FastBoat Ticket & FastBoat Insurance',
+      'Private Car + Driver (Island Tour 4 Points)',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee, Retribution Ticket & Destination Entrance Tickets',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Pengeluaran pribadi dan tipping sukarela',
+      'Aktivitas opsional di luar itinerary'
+    ],
+    exclusionsEn: [
+      'Personal expenses and optional gratuities',
+      'Optional activities outside the itinerary'
+    ],
+    ctaText: 'BOOK NUSA PENIDA WEST TRIP',
+    ctaTextEn: 'BOOK NUSA PENIDA WEST TRIP',
+    itinerary: [
+      { time: '06.30 - 07.30', activity: 'Penjemputan di hotel Bali menuju Pelabuhan Sanur & check-in FastBoat (Depart 07.30 / 08.30)', activityEn: 'Hotel pick-up in Bali to Sanur Harbour & FastBoat boarding (Depart 07.30 / 08.30)' },
+      { time: '09.15 - 12.00', activity: 'Kelingking Beach, Broken Beach & Angel\'s Billabong island tour bersama driver privat', activityEn: 'Kelingking Beach, Broken Beach & Angel\'s Billabong island tour with private driver' },
+      { time: '12.30 - 13.30', activity: 'Makan siang di restoran lokal (A\'la Carte menu)', activityEn: 'Lunch at local restaurant (A\'la Carte menu)' },
+      { time: '14.00 - 15.15', activity: 'Bersantai dan menikmati panorama pantai di Crystal Bay', activityEn: 'Relax and enjoy scenic coastal views at Crystal Bay' },
+      { time: '16.00 - 17.30', activity: 'Kembali naik FastBoat menuju Sanur (Back 16.00 / 16.30) & pengantaran ke hotel', activityEn: 'Return FastBoat crossing to Sanur (Back 16.00 / 16.30) & hotel drop-off' }
+    ]
+  },
+  {
+    id: 'nusa-penida-east',
+    category: 'nusa-penida',
+    isNusaPenida: true,
+    currency: 'IDR',
+    title: 'NUSA PENIDA — EAST TRIP',
+    titleEn: 'NUSA PENIDA — EAST TRIP',
+    tag: 'Nusa Penida • East Trip (4 Points)',
+    duration: 'Depart 07.30 / 08.30 • Back 16.00 / 16.30',
+    durationEn: 'Depart 07.30 / 08.30 • Back 16.00 / 16.30',
+    price: 1200000,
+    priceFormatted: 'IDR 1.200.000',
+    priceNote: '/ pax (All-In FastBoat & Lunch)',
+    priceNoteEn: '/ pax (All-In FastBoat & Lunch)',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'PAKET NUSA PENIDA EAST TRIP',
+    rateLabelEn: 'NUSA PENIDA EAST TRIP RATE',
+    rating: 5.0,
+    reviewsCount: 278,
+    image: 'https://images.unsplash.com/photo-1725591080289-55d487abe5ca?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1725591080289-55d487abe5ca?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1750600795910-850501bf712c?auto=format&fit=crop&w=1200&q=80',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767095/perfect-view-kelingking-beach-nusa-penida-island-indonesia-scaled_h8ni6e.webp',
+      'https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Nikmati keindahan spektakuler Nusa Penida Timur: Atuh Beach, Diamond Beach, Tree House Molenteng, dan Raja Lima. Paket lengkap termasuk antar-jemput hotel, tiket FastBoat PP, mobil AC privat + driver, makan siang restoran (A\'la Carte), tiket masuk, retribusi, asuransi FastBoat, dan air mineral.',
+    descriptionEn: 'Discover the breathtaking East Coast of Nusa Penida: Atuh Beach, Diamond Beach, Tree House Molenteng, and Raja Lima. All-inclusive package with Bali hotel pick-up & drop-off, return FastBoat tickets, private AC car + driver, A\'la Carte lunch, all destination entrance & retribution fees, FastBoat insurance, and mineral water.',
+    destinations: [
+      'Atuh Beach',
+      'Diamond Beach',
+      'Tree House Molenteng',
+      'Raja Lima'
+    ],
+    inclusions: [
+      'Pick up & Drop Hotel (Bali)',
+      'Return Ticket FastBoat & Insurance FastBoat',
+      'Private Car + Driver (Nusa Penida Island Tour 4 Point)',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee, Retribution Ticket & Entrance Ticket Destinations',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    inclusionsEn: [
+      'Hotel Pick-up & Drop-off (Bali)',
+      'Return FastBoat Ticket & FastBoat Insurance',
+      'Private Car + Driver (Island Tour 4 Points)',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee, Retribution Ticket & Destination Entrance Tickets',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Pengeluaran pribadi dan tipping sukarela',
+      'Foto spot opsional di Tree House bila ada antrean berbayar tambahan'
+    ],
+    exclusionsEn: [
+      'Personal expenses and optional gratuities',
+      'Optional extra photo-spot fees if applicable'
+    ],
+    ctaText: 'BOOK NUSA PENIDA EAST TRIP',
+    ctaTextEn: 'BOOK NUSA PENIDA EAST TRIP',
+    itinerary: [
+      { time: '06.30 - 07.30', activity: 'Penjemputan di hotel Bali menuju Pelabuhan Sanur & keberangkatan FastBoat (07.30 / 08.30)', activityEn: 'Hotel pick-up in Bali to Sanur Harbour & FastBoat departure (07.30 / 08.30)' },
+      { time: '09.30 - 12.15', activity: 'Eksplorasi Tree House Molenteng, Raja Lima (Thousand Islands) & Diamond Beach', activityEn: 'Explore Tree House Molenteng, Raja Lima (Thousand Islands) & Diamond Beach' },
+      { time: '12.30 - 13.30', activity: 'Makan siang di restoran (A\'la Carte menu)', activityEn: 'Lunch at restaurant (A\'la Carte menu)' },
+      { time: '13.45 - 15.00', activity: 'Mengunjungi Atuh Beach dan menikmati pemandangan tebing laut timur', activityEn: 'Visit Atuh Beach and enjoy dramatic eastern ocean cliff views' },
+      { time: '16.00 - 17.30', activity: 'Kembali naik FastBoat menuju Sanur (16.00 / 16.30) & antar kembali ke hotel', activityEn: 'Return FastBoat crossing to Sanur (16.00 / 16.30) & hotel drop-off' }
+    ]
+  },
+  {
+    id: 'nusa-penida-mix',
+    category: 'nusa-penida',
+    isNusaPenida: true,
+    currency: 'IDR',
+    title: 'NUSA PENIDA — MIX WEST & EAST',
+    titleEn: 'NUSA PENIDA — MIX WEST & EAST',
+    tag: 'Nusa Penida • Mix Trip (5 Points)',
+    duration: 'Depart 07.30 • Back 16.00',
+    durationEn: 'Depart 07.30 • Back 16.00',
+    price: 1400000,
+    priceFormatted: 'IDR 1.400.000',
+    priceNote: '/ pax (All-In 5 Destinations)',
+    priceNoteEn: '/ pax (All-In 5 Destinations)',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'PAKET NUSA PENIDA MIX TRIP',
+    rateLabelEn: 'NUSA PENIDA MIX TRIP RATE',
+    rating: 5.0,
+    reviewsCount: 415,
+    image: 'https://images.unsplash.com/photo-1574140730141-3023d07a0bc0?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1574140730141-3023d07a0bc0?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1725591080289-55d487abe5ca?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1200&q=80',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767095/perfect-view-kelingking-beach-nusa-penida-island-indonesia-scaled_h8ni6e.webp'
+    ],
+    description: 'Kombinasi terbaik Nusa Penida Barat & Timur dalam 1 hari penuh (5 destinasi): Tree House Molenteng, Diamond Beach, Kelingking Beach, Broken Beach, dan Angel\'s Billabong. Sudah termasuk antar-jemput hotel, tiket FastBoat PP, mobil AC privat + driver, makan siang, tiket masuk & retribusi, asuransi, dan air mineral.',
+    descriptionEn: 'The ultimate 1-day Mix West & East Nusa Penida tour covering 5 iconic points: Tree House Molenteng, Diamond Beach, Kelingking Beach, Broken Beach, and Angel\'s Billabong. Includes Bali hotel transfers, return FastBoat, private AC car + driver, lunch, all entrance & retribution tickets, insurance, and mineral water.',
+    destinations: [
+      'Tree House Molenteng',
+      'Diamond Beach',
+      'Kelingking Beach',
+      'Broken Beach',
+      'Angel\'s Billabong'
+    ],
+    inclusions: [
+      'Pick up & Drop Hotel (Bali)',
+      'Return Ticket FastBoat & Insurance FastBoat',
+      'Private Car + Driver (Island Tour 5 Point)',
+      'Lunch at Restaurant',
+      'Parking Fee, Retribution Ticket & Entrance Fee Destinations',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    inclusionsEn: [
+      'Hotel Pick-up & Drop-off (Bali)',
+      'Return FastBoat Ticket & FastBoat Insurance',
+      'Private Car + Driver (Island Tour 5 Points)',
+      'Lunch at Restaurant',
+      'Parking Fee, Retribution Ticket & Destination Entrance Fees',
+      'Documentation by Driver / Guest Phones',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Pengeluaran pribadi dan tipping sukarela'
+    ],
+    exclusionsEn: [
+      'Personal expenses and optional gratuities'
+    ],
+    ctaText: 'BOOK NUSA PENIDA MIX TRIP',
+    ctaTextEn: 'BOOK NUSA PENIDA MIX TRIP',
+    itinerary: [
+      { time: '06.15 - 07.30', activity: 'Penjemputan di hotel Bali & keberangkatan FastBoat pukul 07.30 dari Sanur', activityEn: 'Bali hotel pick-up & 07.30 FastBoat departure from Sanur' },
+      { time: '09.15 - 11.45', activity: 'Mengunjungi sisi Timur: Tree House Molenteng & Diamond Beach', activityEn: 'Visit East Coast highlights: Tree House Molenteng & Diamond Beach' },
+      { time: '12.15 - 13.15', activity: 'Makan siang di restoran lokal', activityEn: 'Lunch at local restaurant' },
+      { time: '13.30 - 15.30', activity: 'Eksplorasi sisi Barat: Kelingking Beach, Broken Beach & Angel\'s Billabong', activityEn: 'Explore West Coast highlights: Kelingking Beach, Broken Beach & Angel\'s Billabong' },
+      { time: '16.00 - 17.30', activity: 'FastBoat kembali ke Sanur pukul 16.00 & antar ke hotel Bali', activityEn: 'Return FastBoat at 16.00 to Sanur & drop-off at your Bali hotel' }
+    ]
+  },
+  {
+    id: 'nusa-penida-special-snorkeling',
+    category: 'nusa-penida',
+    isNusaPenida: true,
+    priceOnRequest: true,
+    title: 'NUSA PENIDA — WEST + SNORKELING',
+    titleEn: 'NUSA PENIDA — WEST + SNORKELING',
+    tag: 'Special Package • 3 Island + 4 Snorkeling',
+    duration: 'Depart 07.30 • Back 16.00',
+    durationEn: 'Depart 07.30 • Back 16.00',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Hubungi WhatsApp untuk harga terbaik',
+    priceNoteEn: 'Contact WhatsApp for best deal',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'SPECIAL PACKAGE (WEST + SNORKELING)',
+    rateLabelEn: 'SPECIAL PACKAGE (WEST + SNORKELING)',
+    rating: 5.0,
+    reviewsCount: 196,
+    image: 'https://images.unsplash.com/photo-1656050022079-709dc6130b3d?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1656050022079-709dc6130b3d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1574140730141-3023d07a0bc0?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1718511953243-d6e7f7c976e1?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Paket spesial gabungan Island Tour Nusa Penida Barat (3 Point) + Snorkeling 4 Point! Sudah termasuk tiket FastBoat PP, mobil privat + driver, peralatan snorkeling sharing, makan siang A\'la Carte, dokumentasi bawah air, retribusi, asuransi kapal, dan air mineral.',
+    descriptionEn: 'Special combo package combining West Nusa Penida Island Tour (3 Points) + 4-Point Snorkeling! Includes return FastBoat ticket, private car + driver, sharing snorkeling + equipment, A\'la Carte restaurant lunch, underwater documentation, parking & retribution ticket, boat insurance, and mineral water.',
+    destinations: [
+      'Snorkeling 4 Points (Manta Bay / Crystal / Gamat / Wall)',
+      'Kelingking Beach',
+      'Broken Beach',
+      'Angel\'s Billabong'
+    ],
+    inclusions: [
+      'Return Ticket Fast Boat & Insurance Boat',
+      'Private Car + Driver (Island Tour 3 Point)',
+      'Sharing Snorkeling 4 Point + Equipment',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee + Retribution Ticket',
+      'Documentation Underwater',
+      'Mineral water included'
+    ],
+    inclusionsEn: [
+      'Return Fast Boat Ticket & Boat Insurance',
+      'Private Car + Driver (Island Tour 3 Points)',
+      'Sharing Snorkeling 4 Points + Equipment',
+      'Lunch at Restaurant (A\'la Carte)',
+      'Parking Fee + Retribution Ticket',
+      'Underwater Documentation',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Pengeluaran pribadi dan tipping sukarela'
+    ],
+    exclusionsEn: [
+      'Personal expenses and optional gratuities'
+    ],
+    ctaText: 'INQUIRE SPECIAL PACKAGE',
+    ctaTextEn: 'INQUIRE SPECIAL PACKAGE',
+    itinerary: [
+      { time: '07.30 - 08.30', activity: 'Berangkat dari Pelabuhan Sanur dengan FastBoat menuju Nusa Penida', activityEn: 'Depart Sanur Harbour by FastBoat to Nusa Penida' },
+      { time: '09.00 - 11.30', activity: 'Sharing Snorkeling 4 Point bersama perlengkapan lengkap & dokumentasi bawah air', activityEn: '4-Point Sharing Snorkeling with full gear & underwater documentation' },
+      { time: '12.00 - 13.00', activity: 'Makan siang di restoran (A\'la Carte)', activityEn: 'Lunch at restaurant (A\'la Carte)' },
+      { time: '13.15 - 15.30', activity: 'Island Tour 3 Point (Kelingking Beach, Broken Beach & Angel\'s Billabong)', activityEn: '3-Point Island Tour (Kelingking Beach, Broken Beach & Angel\'s Billabong)' },
+      { time: '16.00 - 17.00', activity: 'Kembali ke Sanur dengan FastBoat pukul 16.00', activityEn: 'Return FastBoat departure at 16.00 to Sanur' }
+    ]
+  },
+  {
+    id: 'nusa-penida-snorkeling',
+    category: 'nusa-penida',
+    isNusaPenida: true,
+    priceOnRequest: true,
+    title: 'NUSA PENIDA — SNORKELING PACKAGE',
+    titleEn: 'NUSA PENIDA — SNORKELING PACKAGE',
+    tag: 'Nusa Penida • 4 Snorkeling Points',
+    duration: 'Depart 07.30 / 08.30 • Back 13.30',
+    durationEn: 'Depart 07.30 / 08.30 • Back 13.30',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Hubungi WhatsApp untuk harga terbaik',
+    priceNoteEn: 'Contact WhatsApp for best deal',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'NUSA PENIDA SNORKELING PACKAGE',
+    rateLabelEn: 'NUSA PENIDA SNORKELING PACKAGE',
+    rating: 5.0,
+    reviewsCount: 164,
+    image: '/assets/aistudio/image_e223d077.png',
+    galleryImages: [
+      '/assets/aistudio/image_e223d077.png',
+      'https://images.unsplash.com/photo-1656050022079-709dc6130b3d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1718511953243-d6e7f7c976e1?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1580100586938-02822d99c4a8?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Paket khusus snorkeling 4 titik terbaik di Nusa Penida dengan pemandu profesional, peralatan snorkeling & life jacket, foto bawah air, makan siang restoran, tiket FastBoat PP, retribusi, asuransi kapal, dan air mineral.',
+    descriptionEn: 'Dedicated 4-point Nusa Penida snorkeling adventure with snorkeling guide, full gear & life jacket, underwater photos, restaurant lunch, return FastBoat ticket, retribution ticket, boat insurance, and mineral water.',
+    destinations: [
+      'Sharing Snorkeling 4 Points',
+      'Underwater Photo Session',
+      'Nusa Penida Marine Sanctuary'
+    ],
+    inclusions: [
+      'Return Ticket Fast Boat & Insurance Boat',
+      'Sharing Snorkeling 4 Point + Snorkeling Equipment',
+      'Guide Snorkeling & Life Jacket',
+      'Lunch at Restaurant',
+      'Retribution Ticket',
+      'Underwater Photos',
+      'Mineral water included'
+    ],
+    inclusionsEn: [
+      'Return Fast Boat Ticket & Boat Insurance',
+      'Sharing Snorkeling 4 Points + Snorkeling Equipment',
+      'Snorkeling Guide & Life Jacket',
+      'Lunch at Restaurant',
+      'Retribution Ticket',
+      'Underwater Photos',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Pengeluaran pribadi dan tipping sukarela'
+    ],
+    exclusionsEn: [
+      'Personal expenses and optional gratuities'
+    ],
+    ctaText: 'INQUIRE SNORKELING PACKAGE',
+    ctaTextEn: 'INQUIRE SNORKELING PACKAGE',
+    itinerary: [
+      { time: '07.30 / 08.30', activity: 'Keberangkatan FastBoat dari Sanur menuju Nusa Penida', activityEn: 'FastBoat departure from Sanur Harbour to Nusa Penida' },
+      { time: '09.00 - 11.45', activity: 'Sharing Snorkeling di 4 titik terindah bersama pemandu & sesi foto underwater', activityEn: '4-Point Sharing Snorkeling with guide & underwater photo session' },
+      { time: '12.00 - 13.00', activity: 'Bilas & makan siang di restoran tepi pantai', activityEn: 'Fresh rinse & lunch at seaside restaurant' },
+      { time: '13.30', activity: 'FastBoat kembali menuju Pelabuhan Sanur (Back 13.30)', activityEn: 'Return FastBoat crossing back to Sanur Harbour (Back 13.30)' }
+    ]
   }
 ];
 
 export const HONEYMOON_PACKAGES: TourPackage[] = TOUR_PACKAGES.filter((p) => p.isHoneymoon);
+export const NUSA_PENIDA_PACKAGES: TourPackage[] = TOUR_PACKAGES.filter((p) => p.isNusaPenida);
 
 export const TESTIMONIALS: Testimonial[] = [
   {

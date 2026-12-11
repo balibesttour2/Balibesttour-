@@ -2,6 +2,7 @@ import React from 'react';
 import { Hero } from '../components/Hero';
 import { ParadiseBaliSection } from '../components/ParadiseBaliSection';
 import { PackagesSection } from '../components/PackagesSection';
+import { NusaPenidaSection } from '../components/NusaPenidaSection';
 import { HoneymoonSection } from '../components/HoneymoonSection';
 import { CarCharterSection } from '../components/CarCharterSection';
 import { AboutIntroSection } from '../components/AboutIntroSection';
@@ -41,6 +42,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         packages={packages}
         currentLanguage={currentLanguage}
         onSelectPackage={onSelectPackage}
+      />
+
+      {/* Dedicated Nusa Penida Island Tour Section */}
+      <NusaPenidaSection
+        packages={packages}
+        currentLanguage={currentLanguage}
       />
 
       {/* Dedicated 3-Day Honeymoon Packages Section */}

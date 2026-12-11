@@ -5,6 +5,7 @@ import { BookingCalendarModal } from '../components/BookingCalendarModal';
 import { TourPackage, Language } from '../types';
 import { COMPANY_INFO } from '../data/packages';
 import { getOptimizedCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
+import { formatPackagePrice } from '../utils/price';
 import {
   Clock,
   CheckCircle2,
@@ -115,7 +116,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
               >
                 <img
                   src={getOptimizedCloudinaryUrl(galleryPhotos[0], { width: 1080 })}
-                  srcSet={getCloudinarySrcSet(galleryPhotos[0], [480, 768, 1080])}
+                  srcSet={galleryPhotos[0].includes('res.cloudinary.com') ? getCloudinarySrcSet(galleryPhotos[0], [480, 768, 1080]) : undefined}
                   sizes="(max-width: 768px) 100vw, 720px"
                   alt={`${pkg.title} - Main View`}
                   width="900"
@@ -141,7 +142,13 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-white">
                   <div className="inline-flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold mb-1.5">
                     <Car className="w-4 h-4" />
-                    <span>{pkg.isHoneymoon ? '💑 HONEYMOON PACKAGE' : '🚗 PRIVATE TOUR'}</span>
+                    <span>
+                      {pkg.isHoneymoon
+                        ? '💑 HONEYMOON PACKAGE'
+                        : pkg.isNusaPenida
+                          ? '⛵ NUSA PENIDA TOUR'
+                          : '🚗 PRIVATE TOUR'}
+                    </span>
                     <span>•</span>
                     <Clock className="w-4 h-4 ml-1" />
                     <span>{isId ? pkg.duration : pkg.durationEn}</span>
@@ -164,7 +171,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 >
                   <img
                     src={getOptimizedCloudinaryUrl(galleryPhotos[1], { width: 768 })}
-                    srcSet={getCloudinarySrcSet(galleryPhotos[1], [360, 480, 768])}
+                    srcSet={galleryPhotos[1].includes('res.cloudinary.com') ? getCloudinarySrcSet(galleryPhotos[1], [360, 480, 768]) : undefined}
                     sizes="(max-width: 768px) 33vw, 500px"
                     alt={`${pkg.title} - Experience 2`}
                     width="600"
@@ -183,7 +190,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 >
                   <img
                     src={getOptimizedCloudinaryUrl(galleryPhotos[2], { width: 480 })}
-                    srcSet={getCloudinarySrcSet(galleryPhotos[2], [240, 360, 480])}
+                    srcSet={galleryPhotos[2].includes('res.cloudinary.com') ? getCloudinarySrcSet(galleryPhotos[2], [240, 360, 480]) : undefined}
                     sizes="(max-width: 768px) 33vw, 250px"
                     alt={`${pkg.title} - Experience 3`}
                     width="300"
@@ -202,7 +209,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 >
                   <img
                     src={getOptimizedCloudinaryUrl(galleryPhotos[3], { width: 480 })}
-                    srcSet={getCloudinarySrcSet(galleryPhotos[3], [240, 360, 480])}
+                    srcSet={galleryPhotos[3].includes('res.cloudinary.com') ? getCloudinarySrcSet(galleryPhotos[3], [240, 360, 480]) : undefined}
                     sizes="(max-width: 768px) 33vw, 250px"
                     alt={`${pkg.title} - Experience 4`}
                     width="300"
@@ -224,7 +231,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
           <div className="w-full rounded-[24px] sm:rounded-[36px] overflow-hidden relative shadow-2xl h-[320px] sm:h-[460px] md:h-[500px] mb-6 sm:mb-10 border border-neutral-200">
             <img
               src={getOptimizedCloudinaryUrl(pkg.image, { width: 1080 })}
-              srcSet={getCloudinarySrcSet(pkg.image, [360, 480, 768, 1080])}
+              srcSet={pkg.image.includes('res.cloudinary.com') ? getCloudinarySrcSet(pkg.image, [360, 480, 768, 1080]) : undefined}
               sizes="(max-width: 768px) 100vw, 1200px"
               alt={pkg.title}
               width="1200"
@@ -251,7 +258,13 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
             <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-white max-w-4xl">
               <div className="inline-flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">
                 <Car className="w-4 h-4" />
-                <span>{pkg.isHoneymoon ? '💑 HONEYMOON PACKAGE' : '🚗 PRIVATE TOUR'}</span>
+                <span>
+                  {pkg.isHoneymoon
+                    ? '💑 HONEYMOON PACKAGE'
+                    : pkg.isNusaPenida
+                      ? '⛵ NUSA PENIDA TOUR'
+                      : '🚗 PRIVATE TOUR'}
+                </span>
                 <span>•</span>
                 <Clock className="w-4 h-4 ml-1" />
                 <span>{isId ? pkg.duration : pkg.durationEn}</span>
@@ -276,24 +289,36 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   {isId ? (pkg.rateLabel || '🚗 PRIVATE TOUR RATE') : (pkg.rateLabelEn || '🚗 PRIVATE TOUR RATE')}
                 </span>
                 <div className="text-2xl font-extrabold text-neutral-900 mt-0.5">
-                  USD ${pkg.allInPrice && selectedTier === 'all-in' ? pkg.allInPrice : pkg.price}{' '}
-                  <span className="text-xs text-neutral-500 font-normal">
-                    {pkg.allInPrice && selectedTier === 'all-in'
-                      ? (isId ? '/ min. 2 org' : '/ min. 2 pax')
-                      : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
-                  </span>
+                  {pkg.allInPrice && selectedTier === 'all-in'
+                    ? `USD $${pkg.allInPrice}`
+                    : formatPackagePrice(pkg, currentLanguage)}{' '}
+                  {!(pkg.priceOnRequest && !(pkg.allInPrice && selectedTier === 'all-in')) && (
+                    <span className="text-xs text-neutral-500 font-normal">
+                      {pkg.allInPrice && selectedTier === 'all-in'
+                        ? (isId ? '/ min. 2 org' : '/ min. 2 pax')
+                        : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
+                    </span>
+                  )}
                 </div>
               </div>
               <div className="text-right">
                 <span className="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200/60 inline-block">
-                  {pkg.isHoneymoon ? (isId ? '3 Hari' : '3 Days') : (isId ? 'Hingga 10 Jam' : 'Up to 10 Hours')}
+                  {pkg.isHoneymoon
+                    ? (isId ? '3 Hari' : '3 Days')
+                    : pkg.isNusaPenida
+                      ? 'All-In FastBoat'
+                      : (isId ? 'Hingga 10 Jam' : 'Up to 10 Hours')}
                 </span>
                 <span className="text-[10px] text-neutral-400 block mt-1">
                   {pkg.isHoneymoon
                     ? (isId ? pkg.priceNote : pkg.priceNoteEn)
-                    : (pkg.allInPrice && selectedTier === 'all-in'
-                        ? (isId ? 'Include Ticket' : 'Ticket Included')
-                        : 'Extra: $5/hour/car')}
+                    : pkg.isNusaPenida
+                      ? (pkg.priceOnRequest
+                          ? (isId ? 'Tanya Admin WA' : 'Ask via WhatsApp')
+                          : (isId ? 'FastBoat PP & Lunch' : 'FastBoat & Lunch Inc.'))
+                      : (pkg.allInPrice && selectedTier === 'all-in'
+                          ? (isId ? 'Include Ticket' : 'Ticket Included')
+                          : 'Extra: $5/hour/car')}
                 </span>
               </div>
             </div>
@@ -346,22 +371,45 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
 
             {/* Inclusions summary pills */}
             <div className="grid grid-cols-2 gap-2 text-[11px] text-neutral-700">
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Private AC Car + Driver</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Fuel (BBM) Included</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Hotel Pick-up & Drop-off</span>
-              </div>
+              {pkg.isNusaPenida ? (
+                <>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Return FastBoat + Insurance</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{pkg.id === 'nusa-penida-snorkeling' ? 'Snorkeling Gear & Guide' : 'Private Car + Driver'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Lunch & Entrance Fees</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Private AC Car + Driver</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Fuel (BBM) Included</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Hotel Pick-up & Drop-off</span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* CHECK AVAILABILITY PRIMARY BUTTON (MOBILE) */}
@@ -562,19 +610,25 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   {isId ? (pkg.rateLabel || '🚗 PRIVATE TOUR RATE') : (pkg.rateLabelEn || '🚗 PRIVATE TOUR RATE')}
                 </span>
                 <div className="text-3xl sm:text-4xl font-extrabold text-neutral-900 mt-1">
-                  USD ${pkg.allInPrice && selectedTier === 'all-in' ? pkg.allInPrice : pkg.price}{' '}
-                  <span className="text-sm text-neutral-500 font-normal">
-                    {pkg.allInPrice && selectedTier === 'all-in'
-                      ? (isId ? '/ min. 2 orang' : '/ min. 2 persons')
-                      : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
-                  </span>
+                  {pkg.allInPrice && selectedTier === 'all-in'
+                    ? `USD $${pkg.allInPrice}`
+                    : formatPackagePrice(pkg, currentLanguage)}{' '}
+                  {!(pkg.priceOnRequest && !(pkg.allInPrice && selectedTier === 'all-in')) && (
+                    <span className="text-sm text-neutral-500 font-normal">
+                      {pkg.allInPrice && selectedTier === 'all-in'
+                        ? (isId ? '/ min. 2 orang' : '/ min. 2 persons')
+                        : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs text-amber-700 mt-1 font-semibold">
                   {pkg.isHoneymoon
                     ? (isId ? `3 Hari • ${pkg.priceNote}` : `3 Days • ${pkg.priceNoteEn}`)
-                    : (pkg.allInPrice && selectedTier === 'all-in'
-                        ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
-                        : 'Up to 10 hours • Extra: $5/hr/car')}
+                    : pkg.isNusaPenida
+                      ? `${isId ? pkg.duration : pkg.durationEn} • ${isId ? pkg.priceNote : pkg.priceNoteEn}`
+                      : (pkg.allInPrice && selectedTier === 'all-in'
+                          ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
+                          : 'Up to 10 hours • Extra: $5/hr/car')}
                 </div>
 
                 {/* 2-Tier Price Selector (Desktop) */}
@@ -637,23 +691,46 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
 
               {/* Highlights Summary List */}
               <div className="space-y-2.5 text-xs text-neutral-600">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Private air-conditioned car + English-speaking driver</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Fuel, Hotel/villa pick-up & drop-off included</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{isId ? 'Termasuk air mineral (Mineral water included)' : 'Mineral water included'}</span>
-                </div>
-                {pkg.allInPrice && selectedTier === 'all-in' && (
-                  <div className="flex items-center gap-2 text-emerald-800 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>{isId ? 'Sudah termasuk tiket masuk wisata' : 'Entrance tickets included'}</span>
-                  </div>
+                {pkg.isNusaPenida ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Return FastBoat Ticket & Boat Insurance</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>
+                        {pkg.id === 'nusa-penida-snorkeling'
+                          ? '4-Point Sharing Snorkeling, Equipment, Guide & Underwater Photos'
+                          : 'Private Car + Driver, Lunch at Restaurant & Destination Tickets'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>{isId ? 'Termasuk air mineral (Mineral water included)' : 'Mineral water included'}</span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Private air-conditioned car + English-speaking driver</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Fuel, Hotel/villa pick-up & drop-off included</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>{isId ? 'Termasuk air mineral (Mineral water included)' : 'Mineral water included'}</span>
+                    </div>
+                    {pkg.allInPrice && selectedTier === 'all-in' && (
+                      <div className="flex items-center gap-2 text-emerald-800 font-semibold">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>{isId ? 'Sudah termasuk tiket masuk wisata' : 'Entrance tickets included'}</span>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
 
@@ -691,8 +768,10 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (${
                       pkg.allInPrice && selectedTier === 'all-in'
                         ? `USD $${pkg.allInPrice} min. 2 persons - Include Ticket`
-                        : `USD $${pkg.price} ${pkg.priceUnitEn || '/ car'}`
-                    })*. Please let me know driver and schedule availability. Thank you!`
+                        : pkg.priceOnRequest
+                          ? 'Best Rate Inquiry'
+                          : `${formatPackagePrice(pkg, 'en')} ${pkg.priceUnitEn || '/ car'}`
+                    })*. Please let me know availability. Thank you!`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -706,8 +785,10 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (${
                       pkg.allInPrice && selectedTier === 'all-in'
                         ? `USD $${pkg.allInPrice} min. 2 persons - Include Ticket`
-                        : `USD $${pkg.price} ${pkg.priceUnitEn || '/ car'}`
-                    })*. Please let me know driver and schedule availability. Thank you!`
+                        : pkg.priceOnRequest
+                          ? 'Best Rate Inquiry'
+                          : `${formatPackagePrice(pkg, 'en')} ${pkg.priceUnitEn || '/ car'}`
+                    })*. Please let me know availability. Thank you!`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

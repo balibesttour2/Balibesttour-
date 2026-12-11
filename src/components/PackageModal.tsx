@@ -1,6 +1,7 @@
 import React from 'react';
 import { TourPackage, Language } from '../types';
 import { COMPANY_INFO } from '../data/packages';
+import { formatPackagePrice } from '../utils/price';
 import { X, Clock, Star, CheckCircle, MapPin, MessageCircle, ShieldCheck, Car } from 'lucide-react';
 
 interface PackageModalProps {
@@ -18,7 +19,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
 
   const isId = currentLanguage === 'id';
   const whatsappMessage = encodeURIComponent(
-    `Hello BaliBestTour, I would like to book or inquire about: *${pkg.titleEn || pkg.title}* (${pkg.durationEn || pkg.duration}) at USD $${pkg.price} ${pkg.priceNoteEn || pkg.priceNote}. Please let me know driver and schedule availability. Thank you!`
+    `Hello BaliBestTour, I would like to book or inquire about: *${pkg.titleEn || pkg.title}* (${pkg.durationEn || pkg.duration}) at ${formatPackagePrice(pkg, 'en')} ${pkg.priceNoteEn || pkg.priceNote}. Please let me know availability. Thank you!`
   );
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${whatsappMessage}`;
 
@@ -93,10 +94,12 @@ export const PackageModal: React.FC<PackageModalProps> = ({
                 {isId ? 'Biaya Private Tour' : 'Private Tour Rate'}
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
-                USD ${pkg.price}
-                <span className="text-xs sm:text-sm font-normal text-neutral-600 ml-2">
-                  {isId ? pkg.priceNote : pkg.priceNoteEn}
-                </span>
+                {formatPackagePrice(pkg, currentLanguage)}
+                {!pkg.priceOnRequest && (
+                  <span className="text-xs sm:text-sm font-normal text-neutral-600 ml-2">
+                    {isId ? pkg.priceNote : pkg.priceNoteEn}
+                  </span>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
