@@ -134,10 +134,12 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
             </div>
 
             {/* Price & Button */}
-            <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-neutral-100 flex items-center justify-between gap-2 bg-neutral-50/50">
-              <div>
-                <span className="text-[10px] font-medium text-neutral-500 block">
-                  {isId ? 'Mulai dari' : 'Starting from'}
+            <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-neutral-100 flex items-end justify-between gap-2 bg-neutral-50/50">
+              <div className="min-w-0">
+                <span className="text-[10px] font-semibold text-neutral-500 block">
+                  {pkg.allInPrice
+                    ? (isId ? 'Harga 1 • Mobil Saja' : 'Option 1 • Car Only')
+                    : (isId ? 'Mulai dari' : 'Starting from')}
                 </span>
                 <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
                   USD ${pkg.price}{' '}
@@ -146,10 +148,12 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   </span>
                 </div>
                 {pkg.allInPrice && (
-                  <div className="text-[10px] font-bold text-amber-700 mt-0.5">
-                    {isId
-                      ? `Include Tiket: USD $${pkg.allInPrice} (min. 2 org)`
-                      : `Inc. Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
+                  <div className="mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
+                    <span>
+                      {isId
+                        ? `Include Ticket: USD $${pkg.allInPrice} (min. 2 org)`
+                        : `Include Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
+                    </span>
                   </div>
                 )}
               </div>

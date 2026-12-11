@@ -101,6 +101,13 @@ export const PackageModal: React.FC<PackageModalProps> = ({
                   </span>
                 )}
               </div>
+              {pkg.allInPrice && (
+                <div className="mt-1.5 inline-flex items-center text-xs font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-lg">
+                  {isId
+                    ? `Include Ticket: USD $${pkg.allInPrice} (${pkg.allInPriceNote})`
+                    : `Include Ticket: USD $${pkg.allInPrice} (${pkg.allInPriceNoteEn})`}
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
               <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />

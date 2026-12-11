@@ -317,8 +317,8 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                           ? (isId ? 'Tanya Admin WA' : 'Ask via WhatsApp')
                           : (isId ? 'FastBoat PP & Lunch' : 'FastBoat & Lunch Inc.'))
                       : (pkg.allInPrice && selectedTier === 'all-in'
-                          ? (isId ? 'Include Ticket' : 'Ticket Included')
-                          : 'Extra: $5/hour/car')}
+                          ? 'Include Ticket'
+                          : 'Car Only • Extra: $5/hour/car')}
                 </span>
               </div>
             </div>
@@ -336,7 +336,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase text-neutral-500">
-                    {isId ? 'Harga 1 • Mobil' : 'Option 1 • Car Only'}
+                    {isId ? 'Harga 1 • Mobil Saja' : 'Option 1 • Car Only'}
                   </div>
                   <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
                     USD ${pkg.price} <span className="text-[10px] font-normal text-neutral-500">/ car</span>
@@ -352,10 +352,10 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   }`}
                 >
                   <div className="text-[10px] font-bold uppercase text-emerald-700">
-                    {isId ? 'Harga 2 • Inc. Tiket' : 'Option 2 • Inc. Ticket'}
+                    {isId ? 'Harga 2 • Include Ticket' : 'Option 2 • Include Ticket'}
                   </div>
                   <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
-                    USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min 2</span>
+                    USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min. 2 pax</span>
                   </div>
                 </button>
               </div>
@@ -628,7 +628,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                       ? `${isId ? pkg.duration : pkg.durationEn} • ${isId ? pkg.priceNote : pkg.priceNoteEn}`
                       : (pkg.allInPrice && selectedTier === 'all-in'
                           ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
-                          : 'Up to 10 hours • Extra: $5/hr/car')}
+                          : (pkg.allInPrice ? 'Car Only • Up to 10 hours • Extra: $5/hr/car' : 'Up to 10 hours • Extra: $5/hr/car'))}
                 </div>
 
                 {/* 2-Tier Price Selector (Desktop) */}
@@ -645,10 +645,10 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     >
                       <div>
                         <div className="text-[11px] font-bold text-neutral-500 uppercase">
-                          {isId ? 'Harga 1 • Sewa Mobil Privat' : 'Option 1 • Private Car Only'}
+                          {isId ? 'Harga 1 • Mobil Saja (Car Only)' : 'Option 1 • Car Only'}
                         </div>
                         <div className="text-xs text-neutral-600">
-                          {isId ? 'Mobil AC, Driver, BBM & Air Mineral' : 'AC Car, Driver, Fuel & Mineral Water'}
+                          {isId ? 'Mobil AC, Driver, BBM & Air Mineral (Tanpa Tiket)' : 'AC Car, Driver, Fuel & Mineral Water (No Tickets)'}
                         </div>
                       </div>
                       <div className="text-base font-extrabold text-neutral-900 shrink-0 ml-2">
@@ -670,7 +670,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                           {isId ? 'Harga 2 • Include Ticket' : 'Option 2 • Include Ticket'}
                         </div>
                         <div className="text-xs text-neutral-600">
-                          {isId ? 'Minimal 2 orang • Tiket & Air Mineral' : 'Min. 2 persons • Tickets & Mineral Water'}
+                          {isId ? 'Minimal 2 orang • Include Ticket & Air Mineral' : 'Min. 2 persons • Include Ticket & Mineral Water'}
                         </div>
                       </div>
                       <div className="text-base font-extrabold text-emerald-800 shrink-0 ml-2">

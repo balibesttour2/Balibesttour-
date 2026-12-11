@@ -176,14 +176,16 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="p-4 sm:p-5 pt-3 border-t border-neutral-100 bg-neutral-50/60 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-[10px] text-neutral-500 block">
+              <div className="p-4 sm:p-5 pt-3 border-t border-neutral-100 bg-neutral-50/60 flex items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-semibold text-neutral-500 block">
                     {pkg.isHoneymoon
                       ? (isId ? 'Harga Couple' : 'Couple Rate')
                       : pkg.isNusaPenida
                         ? 'All-In FastBoat'
-                        : (isId ? 'Harga Private' : 'Private Rate')}
+                        : pkg.allInPrice
+                          ? (isId ? 'Harga 1 • Mobil Saja' : 'Option 1 • Car Only')
+                          : (isId ? 'Harga Private' : 'Private Rate')}
                   </span>
                   <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
                     {formatPackagePrice(pkg, currentLanguage)}{' '}
@@ -194,10 +196,10 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                     )}
                   </div>
                   {pkg.allInPrice && (
-                    <div className="text-[10px] font-bold text-amber-700 mt-0.5">
+                    <div className="mt-1 inline-flex items-center text-[10px] sm:text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
                       {isId
-                        ? `Include Tiket: USD $${pkg.allInPrice} (min. 2 org)`
-                        : `Inc. Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
+                        ? `Include Ticket: USD $${pkg.allInPrice} (min. 2 org)`
+                        : `Include Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
                     </div>
                   )}
                 </div>

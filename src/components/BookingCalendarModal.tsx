@@ -464,10 +464,10 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                       }`}
                     >
                       <div className="text-[10px] font-bold uppercase text-emerald-700">
-                        {isId ? 'Harga 2 • Inc. Ticket' : 'Option 2 • Inc. Ticket'}
+                        {isId ? 'Harga 2 • Include Ticket' : 'Option 2 • Include Ticket'}
                       </div>
                       <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
-                        USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min. 2</span>
+                        USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min. 2 pax</span>
                       </div>
                     </button>
                   </div>
@@ -595,7 +595,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                     : pkg.isNusaPenida
                       ? `${effectiveGuestCount} pax (All-In FastBoat)`
                       : isAllInTier
-                        ? (isId ? `${effectiveGuestCount} org (Inc. Ticket)` : `${effectiveGuestCount} pax (Inc. Ticket)`)
+                        ? (isId ? `${effectiveGuestCount} org (Include Ticket)` : `${effectiveGuestCount} pax (Include Ticket)`)
                         : `${effectiveGuestCount} org (${carsNeeded} mobil AC)`}
                 </span>
               </div>
@@ -722,7 +722,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                       ? (isId ? 'Konsultasi harga terbaik via WhatsApp' : 'Confirm best rate via WhatsApp')
                       : `(${effectiveGuestCount} pax • ${formatPackagePrice(pkg, currentLanguage)} / pax)`)
                   : isAllInTier
-                    ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Ticket Included)`)
+                    ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Include Ticket)`)
                     : (isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`)}
             </p>
 
