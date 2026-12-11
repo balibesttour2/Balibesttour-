@@ -29,14 +29,15 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
   packages,
 }) => {
   const isId = currentLanguage === 'id';
-  const [activeCategory, setActiveCategory] = useState<'all' | 'tour' | 'nusa-penida' | 'honeymoon'>('all');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'tour' | 'nusa-penida' | 'honeymoon' | 'activity'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const filteredPackages = useMemo(() => {
     return packages.filter((pkg) => {
-      if (activeCategory === 'tour' && (pkg.isHoneymoon || pkg.isNusaPenida)) return false;
+      if (activeCategory === 'tour' && (pkg.isHoneymoon || pkg.isNusaPenida || pkg.isActivity)) return false;
       if (activeCategory === 'nusa-penida' && !pkg.isNusaPenida) return false;
       if (activeCategory === 'honeymoon' && !pkg.isHoneymoon) return false;
+      if (activeCategory === 'activity' && !pkg.isActivity) return false;
       if (!searchQuery.trim()) return true;
       const query = searchQuery.toLowerCase();
       const matchTitle = pkg.title.toLowerCase().includes(query) || pkg.titleEn.toLowerCase().includes(query);
@@ -107,6 +108,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
             >
               {isId ? 'Paket Honeymoon (3 Hari)' : 'Honeymoon Packages (3 Days)'}
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('activity')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeCategory === 'activity'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              {isId ? 'Activity' : 'Activity'}
+            </button>
           </div>
 
           <div className="relative flex-1">
@@ -171,7 +183,9 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                     <span>
                       {pkg.isNusaPenida
                         ? (isId ? 'FastBoat PP, Lunch & Air Mineral' : 'Return FastBoat, Lunch & Mineral Water')
-                        : (isId ? 'Termasuk AC, BBM & Air Mineral' : 'Includes AC Car, Fuel & Mineral Water')}
+                        : pkg.isActivity
+                          ? (isId ? 'Peralatan Safety, Guide & Air Mineral' : 'Safety Gear, Guide & Mineral Water')
+                          : (isId ? 'Termasuk AC, BBM & Air Mineral' : 'Includes AC Car, Fuel & Mineral Water')}
                     </span>
                   </div>
                 </div>
@@ -183,9 +197,11 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                       ? (isId ? 'Harga Couple' : 'Couple Rate')
                       : pkg.isNusaPenida
                         ? 'All-In FastBoat'
-                        : pkg.allInPrice
-                          ? (isId ? 'Harga 1 • Mobil Saja' : 'Option 1 • Car Only')
-                          : (isId ? 'Harga Private' : 'Private Rate')}
+                        : pkg.isActivity
+                          ? (isId ? 'Harga Activity' : 'Bali Activity')
+                          : pkg.allInPrice
+                            ? (isId ? 'Harga 1 • Mobil Saja' : 'Option 1 • Car Only')
+                            : (isId ? 'Harga Private' : 'Private Rate')}
                   </span>
                   <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
                     {formatPackagePrice(pkg, currentLanguage)}{' '}

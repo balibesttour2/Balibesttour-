@@ -147,7 +147,9 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                         ? '💑 HONEYMOON PACKAGE'
                         : pkg.isNusaPenida
                           ? '⛵ NUSA PENIDA TOUR'
-                          : '🚗 PRIVATE TOUR'}
+                          : pkg.isActivity
+                            ? '🏄 BALI ACTIVITY'
+                            : '🚗 PRIVATE TOUR'}
                     </span>
                     <span>•</span>
                     <Clock className="w-4 h-4 ml-1" />
@@ -263,7 +265,9 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     ? '💑 HONEYMOON PACKAGE'
                     : pkg.isNusaPenida
                       ? '⛵ NUSA PENIDA TOUR'
-                      : '🚗 PRIVATE TOUR'}
+                      : pkg.isActivity
+                        ? '🏄 BALI ACTIVITY'
+                        : '🚗 PRIVATE TOUR'}
                 </span>
                 <span>•</span>
                 <Clock className="w-4 h-4 ml-1" />
@@ -307,12 +311,14 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     ? (isId ? '3 Hari' : '3 Days')
                     : pkg.isNusaPenida
                       ? 'All-In FastBoat'
-                      : (isId ? '10 Jam' : '10 Hours')}
+                      : pkg.isActivity
+                        ? 'Bali Activity'
+                        : (isId ? '10 Jam' : '10 Hours')}
                 </span>
                 <span className="text-[10px] text-neutral-400 block mt-1">
                   {pkg.isHoneymoon
                     ? (isId ? pkg.priceNote : pkg.priceNoteEn)
-                    : pkg.isNusaPenida
+                    : (pkg.isNusaPenida || pkg.isActivity)
                       ? (pkg.priceOnRequest
                           ? (isId ? 'Tanya Admin WA' : 'Ask via WhatsApp')
                           : (isId ? 'FastBoat PP & Lunch' : 'FastBoat & Lunch Inc.'))
@@ -388,6 +394,25 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   <div className="flex items-center gap-1.5 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
+                  </div>
+                </>
+              ) : pkg.isActivity ? (
+                <>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Safety Gear & Instructor</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Activity Insurance Included</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Optional Hotel Transfer</span>
                   </div>
                 </>
               ) : (
@@ -636,7 +661,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 <div className="text-xs text-amber-700 mt-1 font-semibold">
                   {pkg.isHoneymoon
                     ? (isId ? `3 Hari • ${pkg.priceNote}` : `3 Days • ${pkg.priceNoteEn}`)
-                    : pkg.isNusaPenida
+                    : (pkg.isNusaPenida || pkg.isActivity)
                       ? `${isId ? pkg.duration : pkg.durationEn} • ${isId ? pkg.priceNote : pkg.priceNoteEn}`
                       : (pkg.allInPrice && selectedTier === 'all-in'
                           ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
@@ -716,6 +741,21 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                           ? '4-Point Sharing Snorkeling, Equipment, Guide & Underwater Photos'
                           : 'Private Car + Driver, Lunch at Restaurant & Destination Tickets'}
                       </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>{isId ? 'Termasuk air mineral (Mineral water included)' : 'Mineral water included'}</span>
+                    </div>
+                  </>
+                ) : pkg.isActivity ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Safety equipment, professional guide & insurance included</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Can be combined with private AC car hotel pick-up</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />

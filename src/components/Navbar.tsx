@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const isHome = pathname === '/';
   const isAbout = pathname === '/tentang-kami';
-  const isPackages = pathname === '/paket' || pathname === '/paket-nusa-penida' || pathname === '/paket-honeymoon' || pathname === '/sewa-mobil';
+  const isPackages = pathname === '/paket' || pathname === '/paket-nusa-penida' || pathname === '/paket-honeymoon' || pathname === '/paket-activity' || pathname === '/sewa-mobil';
   const isGallery = pathname === '/dokumentasi';
   const isArticles = pathname.startsWith('/artikel');
   const isContact = pathname === '/hubungi-kami';
@@ -219,6 +219,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
                   </Link>
                   <Link
+                    to="/paket-activity"
+                    onMouseEnter={handleMouseEnter}
+                    onClick={() => {
+                      setIsPackageDropdownOpen(false);
+                      navigate('/paket-activity');
+                    }}
+                    className="w-full text-left px-4 py-3.5 rounded-xl hover:bg-amber-50 text-neutral-900 transition-colors flex items-center justify-between group/item cursor-pointer"
+                  >
+                    <div className="text-sm font-bold text-neutral-900 group-hover/item:text-amber-600 transition-colors">
+                      {isId ? 'Paket Activity' : 'Bali Activities'}
+                    </div>
+                  </Link>
+                  <Link
                     to="/sewa-mobil"
                     onMouseEnter={handleMouseEnter}
                     onClick={() => {
@@ -347,6 +360,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="text-neutral-300 hover:text-amber-400 px-3 py-2 text-sm"
                   >
                     {isId ? 'Paket Honeymoon' : 'Honeymoon Packages'}
+                  </Link>
+                  <Link
+                    to="/paket-activity"
+                    onClick={() => { setIsMobileMenuOpen(false); setIsMobilePackageMenuOpen(false); }}
+                    className="text-neutral-300 hover:text-amber-400 px-3 py-2 text-sm"
+                  >
+                    {isId ? 'Paket Activity' : 'Bali Activities'}
                   </Link>
                   <Link
                     to="/sewa-mobil"

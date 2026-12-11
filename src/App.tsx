@@ -11,6 +11,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default:
 const PackagesPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ default: m.PackagesPage })));
 const NusaPenidaPage = lazy(() => import('./pages/NusaPenidaPage').then((m) => ({ default: m.NusaPenidaPage })));
 const HoneymoonPage = lazy(() => import('./pages/HoneymoonPage').then((m) => ({ default: m.HoneymoonPage })));
+const ActivityPage = lazy(() => import('./pages/ActivityPage').then((m) => ({ default: m.ActivityPage })));
 const CarCharterPage = lazy(() => import('./pages/CarCharterPage').then((m) => ({ default: m.CarCharterPage })));
 const PackageDetailPage = lazy(() => import('./pages/PackageDetailPage').then((m) => ({ default: m.PackageDetailPage })));
 const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
@@ -84,6 +85,15 @@ export default function App() {
                 path="/paket-honeymoon"
                 element={
                   <HoneymoonPage
+                    currentLanguage={currentLanguage}
+                    packages={TOUR_PACKAGES}
+                  />
+                }
+              />
+              <Route
+                path="/paket-activity"
+                element={
+                  <ActivityPage
                     currentLanguage={currentLanguage}
                     packages={TOUR_PACKAGES}
                   />

@@ -2,9 +2,10 @@ export type Language = 'id' | 'en';
 
 export interface TourPackage {
   id: string;
-  category?: 'tour' | 'honeymoon' | 'nusa-penida';
+  category?: 'tour' | 'honeymoon' | 'nusa-penida' | 'activity';
   isHoneymoon?: boolean;
   isNusaPenida?: boolean;
+  isActivity?: boolean;
   currency?: 'USD' | 'IDR';
   priceOnRequest?: boolean;
   title: string;

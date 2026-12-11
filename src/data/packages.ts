@@ -1087,11 +1087,273 @@ export const TOUR_PACKAGES: TourPackage[] = [
       { time: '12.00 - 13.00', activity: 'Bilas & makan siang di restoran tepi pantai', activityEn: 'Fresh rinse & lunch at seaside restaurant' },
       { time: '13.30', activity: 'FastBoat kembali menuju Pelabuhan Sanur (Back 13.30)', activityEn: 'Return FastBoat crossing back to Sanur Harbour (Back 13.30)' }
     ]
+  },
+  {
+    id: 'activity-atv-ubud',
+    category: 'activity',
+    isActivity: true,
+    priceOnRequest: true,
+    title: 'BALI ATV QUAD BIKE ADVENTURE (UBUD)',
+    titleEn: 'BALI ATV QUAD BIKE ADVENTURE (UBUD)',
+    tag: 'Activity • Single / Tandem Ride',
+    duration: '1.5 - 2 Jam Track (Activity)',
+    durationEn: '1.5 - 2 Hours Track (Activity)',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Hubungi WhatsApp untuk harga Single / Tandem & Transfer',
+    priceNoteEn: 'Contact WhatsApp for Single / Tandem & Transfer rates',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'BALI ACTIVITY • ATV QUAD BIKE',
+    rateLabelEn: 'BALI ACTIVITY • ATV QUAD BIKE',
+    rating: 5.0,
+    reviewsCount: 318,
+    image: 'https://images.unsplash.com/photo-1582959746698-660400376dd6?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1582959746698-660400376dd6?auto=format&fit=crop&w=1200&q=80',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1787397434/c67903ef-d494-4a2d-8614-e2e2964fc934.png',
+      'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
+      'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Pacu adrenalin Anda menyusuri trek hutan tropis, gua terowongan naga, sungai, air terjun, dan pematang sawah Ubud dengan ATV Quad Bike (Single atau Tandem). Sudah termasuk helm & sepatu boots safety, instruktur profesional, makan siang buffet, fasilitas bilas & handuk, asuransi, dan air mineral.',
+    descriptionEn: 'Ride an ATV Quad Bike (Single or Tandem) through lush Ubud jungle trails, dragon cave tunnels, muddy river tracks, waterfalls, and rice fields. Includes safety helmet & boots, professional guide, buffet lunch, shower & towel, insurance, and mineral water.',
+    destinations: [
+      'Ubud Jungle & Mud Track',
+      'Dragon Cave Tunnel & Waterfall',
+      'Rice Fields & River Crossing',
+      'Single or Tandem ATV Ride'
+    ],
+    inclusions: [
+      'Unit ATV Quad Bike (Pilihan Single / Tandem)',
+      'Perlengkapan safety lengkap (Helm & Sepatu Boots)',
+      'Instruktur & pemandu berpengalaman',
+      'Makan siang buffet, loker, kamar mandi & handuk',
+      'Asuransi keselamatan & welcome drink',
+      'Air mineral (Mineral water included)'
+    ],
+    inclusionsEn: [
+      'ATV Quad Bike unit (Single or Tandem option)',
+      'Full safety gear (Helmet & Rubber Boots)',
+      'Professional ATV instructors & trail guides',
+      'Buffet lunch, locker, shower & clean towel',
+      'Activity insurance & welcome drink',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Antar-jemput hotel privat (dapat digabung dengan paket tour atau charter mobil)',
+      'Dokumentasi foto/video dari operator & pengeluaran pribadi'
+    ],
+    exclusionsEn: [
+      'Private hotel transfer (available as add-on or paired with day tour)',
+      'Optional action photos/video & personal expenses'
+    ],
+    ctaText: 'BOOK BALI ATV ADVENTURE',
+    ctaTextEn: 'BOOK BALI ATV ADVENTURE',
+    itinerary: [
+      { time: 'Sesi Pagi / Siang', activity: 'Registrasi, welcome drink, dan pemasangan perlengkapan safety (helm & boots)', activityEn: 'Check-in, welcome drink, and safety gear fitting (helmet & boots)' },
+      { time: '15 Menit', activity: 'Briefing keselamatan & uji coba berkendara bersama instruktur', activityEn: 'Safety briefing and short practice ride with instructor' },
+      { time: '1.5 - 2 Jam', activity: 'Petualangan ATV melintasi hutan, gua terowongan, sungai & air terjun Ubud', activityEn: 'Thrilling ATV trail across jungle, cave tunnel, river & Ubud waterfall' },
+      { time: 'Setelah Track', activity: 'Bilas di kamar mandi bersih, handuk, dan menikmati makan siang buffet', activityEn: 'Refreshing shower, clean towel, and Indonesian buffet lunch' }
+    ]
+  },
+  {
+    id: 'activity-ayung-rafting',
+    category: 'activity',
+    isActivity: true,
+    priceOnRequest: true,
+    title: 'AYUNG RIVER WHITE WATER RAFTING (UBUD)',
+    titleEn: 'AYUNG RIVER WHITE WATER RAFTING (UBUD)',
+    tag: 'Activity • Class II-III Rapids',
+    duration: '2 Jam Rafting Sungai Ayung',
+    durationEn: '2 Hours Ayung River Rafting',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Hubungi WhatsApp untuk harga terbaik per pax',
+    priceNoteEn: 'Contact WhatsApp for best per-pax rate',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'BALI ACTIVITY • AYUNG RAFTING',
+    rateLabelEn: 'BALI ACTIVITY • AYUNG RAFTING',
+    rating: 5.0,
+    reviewsCount: 264,
+    image: 'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1760904652241-36ad6b4e752f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1658355686821-f412c8397a0d?auto=format&fit=crop&w=1200&q=80'
+    ],
+    description: 'Arungi serunya jeram Sungai Ayung Ubud selama kurang lebih 2 jam melewati ngarai tebing hijau, air terjun tersembunyi, dan ukiran batu relief Bali. Aman untuk pemula maupun keluarga, sudah termasuk perahu & dayung, jaket pelampung, pemandu sungai profesional, makan siang buffet, fasilitas bilas, asuransi, dan air mineral.',
+    descriptionEn: 'Paddle down the scenic Ayung River in Ubud for 2 hours through lush rainforest gorges, hidden waterfalls, and carved stone cliff reliefs. Suitable for beginners and families—includes raft & paddles, life jacket, helm, expert river guide, buffet lunch, showers, insurance, and mineral water.',
+    destinations: [
+      'Ayung River Rapids (10 km Route)',
+      'Hidden Jungle Waterfall Stop',
+      'Carved Cliff Wall Reliefs',
+      'Riverside Buffet Lunch'
+    ],
+    inclusions: [
+      'Sesi Rafting Sungai Ayung (± 2 jam / 10 km)',
+      'Perlengkapan safety standar internasional (Helm, Jaket Pelampung & Dayung)',
+      'Pemandu arung jeram berpengalaman',
+      'Makan siang buffet, tas tahan air, loker, kamar mandi & handuk',
+      'Asuransi keselamatan & air mineral (Mineral water included)'
+    ],
+    inclusionsEn: [
+      'Ayung River White Water Rafting session (~2 hours / 10 km)',
+      'International-standard safety gear (Helmet, Life Jacket & Paddle)',
+      'Experienced certified river guide',
+      'Buffet lunch, waterproof dry bag, locker, shower & towel',
+      'Activity insurance & mineral water included'
+    ],
+    exclusions: [
+      'Antar-jemput hotel privat (tersedia opsi paket dengan driver)',
+      'Foto/video dokumentasi & pengeluaran pribadi'
+    ],
+    exclusionsEn: [
+      'Private hotel transfer (available as add-on with driver)',
+      'Optional photo/video package & personal expenses'
+    ],
+    ctaText: 'BOOK AYUNG RAFTING',
+    ctaTextEn: 'BOOK AYUNG RAFTING',
+    itinerary: [
+      { time: 'Sesi Pagi / Siang', activity: 'Check-in di basecamp Ubud, welcome drink, dan pemasangan helm & life jacket', activityEn: 'Check-in at Ubud basecamp, welcome drink, and helmet & life jacket fitting' },
+      { time: '2 Jam', activity: 'Menyusuri jeram Sungai Ayung, berhenti sejenak di spot air terjun tebing', activityEn: 'Navigate Ayung River rapids with a scenic jungle waterfall stop' },
+      { time: 'Setelah Finish', activity: 'Mandi bilas air hangat, ganti pakaian, dan makan siang buffet di restoran', activityEn: 'Hot shower, change clothes, and enjoy riverside buffet lunch' }
+    ]
+  },
+  {
+    id: 'activity-watersport-benoa',
+    category: 'activity',
+    isActivity: true,
+    priceOnRequest: true,
+    title: 'TANJUNG BENOA WATERSPORT PACKAGE',
+    titleEn: 'TANJUNG BENOA WATERSPORT PACKAGE',
+    tag: 'Activity • Banana Boat, Jetski & Parasailing',
+    duration: 'Flexible Games (Nusa Dua)',
+    durationEn: 'Flexible Games (Nusa Dua)',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Pilih kombinasi permainan (Banana Boat, Jetski, Parasailing, dll)',
+    priceNoteEn: 'Choose custom game combo (Banana Boat, Jetski, Parasailing, etc.)',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'BALI ACTIVITY • WATERSPORT',
+    rateLabelEn: 'BALI ACTIVITY • WATERSPORT',
+    rating: 4.9,
+    reviewsCount: 242,
+    image: 'https://images.unsplash.com/photo-1505867798796-639ec7e8cdf5?auto=format&fit=crop&w=1200&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1505867798796-639ec7e8cdf5?auto=format&fit=crop&w=1200&q=80',
+      'https://plus.unsplash.com/premium_photo-1663089705266-11b95d2d0121?auto=format&fit=crop&w=1200&q=80',
+      'https://plus.unsplash.com/premium_photo-1664475361436-e37f6f2ba407?auto=format&fit=crop&w=1200&q=80',
+      '/assets/aistudio/image_e223d077.png'
+    ],
+    description: 'Nikmati serunya beragam wahana air di Pantai Tanjung Benoa, Nusa Dua: Banana Boat, Jetski dengan instruktur, Parasailing Adventure, Rolling Donut, Flying Fish, hingga Seawalker. Bebas pilih paket satuan atau kombo hemat, lengkap dengan life jacket, loker, ruang bilas, asuransi, dan air mineral.',
+    descriptionEn: 'Enjoy exciting ocean watersports at Tanjung Benoa Beach, Nusa Dua: Banana Boat, Guided Jetski, Parasailing Adventure, Rolling Donut, Flying Fish, and Seawalker. Customize single rides or combo packages—includes life jacket, safety briefing, locker, shower, insurance, and mineral water.',
+    destinations: [
+      'Banana Boat Ride (15 Mins)',
+      'Guided Jetski Ride (15 Mins)',
+      'Parasailing Adventure',
+      'Rolling Donut / Flying Fish (Optional)'
+    ],
+    inclusions: [
+      'Tiket permainan watersport sesuai pilihan paket (Banana Boat, Jetski, Parasailing, dll)',
+      'Jaket pelampung keselamatan & instruktur profesional',
+      'Fasilitas loker, kamar bilas & toilet bersih',
+      'Asuransi keselamatan wahana air',
+      'Air mineral (Mineral water included)'
+    ],
+    inclusionsEn: [
+      'Watersport ride tickets as selected (Banana Boat, Jetski, Parasailing, etc.)',
+      'Safety life jacket & experienced watersport instructors',
+      'Locker, shower & changing room facilities',
+      'Watersport activity insurance',
+      'Mineral water included'
+    ],
+    exclusions: [
+      'Antar-jemput hotel (dapat digabung dengan Uluwatu / South Bali Tour)',
+      'Makan siang, handuk & dokumentasi pribadi'
+    ],
+    exclusionsEn: [
+      'Hotel transfer (easily combined with Uluwatu or South Bali Tour)',
+      'Lunch, towel & optional photo/video service'
+    ],
+    ctaText: 'BOOK WATERSPORT PACKAGE',
+    ctaTextEn: 'BOOK WATERSPORT PACKAGE',
+    itinerary: [
+      { time: '09.00 - 12.00', activity: 'Kedatangan di Pantai Tanjung Benoa (saat air laut pasang terbaik), registrasi & safety briefing', activityEn: 'Arrive at Tanjung Benoa Beach (optimal morning tide), check-in & safety briefing' },
+      { time: '1 - 2 Jam', activity: 'Menikmati permainan watersport pilihan (Banana Boat, Jetski, Parasailing, dll)', activityEn: 'Enjoy your chosen watersports (Banana Boat, Jetski, Parasailing, etc.)' },
+      { time: 'Selesai', activity: 'Bilas bersih dan dapat dilanjutkan wisata Bali Selatan / makan siang', activityEn: 'Fresh rinse and optional continuation to South Bali sights or lunch' }
+    ]
+  },
+  {
+    id: 'activity-bali-swing',
+    category: 'activity',
+    isActivity: true,
+    priceOnRequest: true,
+    title: 'BALI JUNGLE SWING & PHOTO SPOTS (UBUD)',
+    titleEn: 'BALI JUNGLE SWING & PHOTO SPOTS (UBUD)',
+    tag: 'Activity • Unlimited Swing & Nests',
+    duration: '2 - 3 Jam (Ubud Activity)',
+    durationEn: '2 - 3 Hours (Ubud Activity)',
+    price: 0,
+    priceFormatted: 'Best Rate',
+    priceNote: 'Hubungi WhatsApp untuk harga tiket & sewa gaun opsional',
+    priceNoteEn: 'Contact WhatsApp for swing pass & optional dress rental',
+    priceUnit: '/ pax',
+    priceUnitEn: '/ pax',
+    rateLabel: 'BALI ACTIVITY • JUNGLE SWING',
+    rateLabelEn: 'BALI ACTIVITY • JUNGLE SWING',
+    rating: 5.0,
+    reviewsCount: 289,
+    image: 'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
+    galleryImages: [
+      'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1787397434/c67903ef-d494-4a2d-8614-e2e2964fc934.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767969/558720c6-5250-4840-877f-7baab5c6d63a.png',
+      'https://res.cloudinary.com/caqo7umz/image/upload/v1796974689/01995d6a-1c5d-4edd-b933-7eed519e05ad.png'
+    ],
+    description: 'Berayun di atas lembah hutan hijau dan terasering sawah Ubud yang ikonik! Nikmati akses ayunan ekstrem tunggal maupun tandem (couple), spot foto sangkar burung (bird nest), sky bed, dan batu tebing estetik dengan harness pengaman ganda, asuransi, dan air mineral.',
+    descriptionEn: 'Soar high above lush Ubud tropical canyons and emerald rice terraces! Includes single and tandem jungle swings, iconic bird nests, sky beds, and scenic photo platforms with dual safety harnesses, insurance, and mineral water.',
+    destinations: [
+      'Extreme & Couple Jungle Swings',
+      'Giant Bird Nest Photo Spots',
+      'Sky Bed & Canyon View Deck',
+      'Optional Balinese Coffee Tasting'
+    ],
+    inclusions: [
+      'Akses ayunan Jungle Swing (Single / Couple Swing)',
+      'Semua spot foto estetik (Bird Nest, Sky Bed, Heart Rock)',
+      'Sabuk pengaman standar keselamatan & kru foto',
+      'Asuransi keselamatan & air mineral (Mineral water included)'
+    ],
+    inclusionsEn: [
+      'Unlimited Jungle Swing access (Single & Couple Swings)',
+      'All scenic photo spots (Bird Nests, Sky Bed, Heart Rock)',
+      'Certified safety harness & helpful swing crew',
+      'Activity insurance & mineral water included'
+    ],
+    exclusions: [
+      'Sewa gaun panjang (flowing dress) & fotografer profesional opsional',
+      'Antar-jemput hotel (dapat digabung dengan Ubud Highlights Tour)'
+    ],
+    exclusionsEn: [
+      'Optional flowing dress rental & pro photographer package',
+      'Hotel transfer (easily paired with Ubud Highlights Tour)'
+    ],
+    ctaText: 'BOOK BALI SWING PASS',
+    ctaTextEn: 'BOOK BALI SWING PASS',
+    itinerary: [
+      { time: 'Pagi / Siang', activity: 'Check-in di lokasi Swing Ubud & pemasangan safety harness oleh tim kru', activityEn: 'Check-in at Ubud Swing park & double safety harness fitting by crew' },
+      { time: '1 - 2 Jam', activity: 'Menikmati ayunan di atas lembah hijau & sesi foto di spot Bird Nest dan Sky Bed', activityEn: 'Ride canyon swings & capture memorable photos at Bird Nest and Sky Bed spots' },
+      { time: 'Opsional', activity: 'Menikmati kopi/teh Bali gratis sambil memandangi hamparan sawah terasering', activityEn: 'Optional Balinese coffee & herbal tea tasting overlooking lush terraces' }
+    ]
   }
 ];
 
 export const HONEYMOON_PACKAGES: TourPackage[] = TOUR_PACKAGES.filter((p) => p.isHoneymoon);
 export const NUSA_PENIDA_PACKAGES: TourPackage[] = TOUR_PACKAGES.filter((p) => p.isNusaPenida);
+export const ACTIVITY_PACKAGES: TourPackage[] = TOUR_PACKAGES.filter((p) => p.isActivity);
 
 export const TESTIMONIALS: Testimonial[] = [
   {

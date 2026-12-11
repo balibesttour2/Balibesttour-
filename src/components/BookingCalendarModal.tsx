@@ -148,14 +148,14 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
   }, [effectiveGuestCount, pkg.isHoneymoon]);
 
   const totalPrice = useMemo(() => {
-    if (pkg.isNusaPenida) {
+    if (pkg.isNusaPenida || pkg.isActivity) {
       return pkg.priceOnRequest ? 0 : pkg.price * effectiveGuestCount;
     }
     if (isAllInTier && pkg.allInPrice) {
       return Math.round((pkg.allInPrice / 2) * effectiveGuestCount);
     }
     return pkg.price * carsNeeded;
-  }, [pkg.isNusaPenida, pkg.priceOnRequest, pkg.price, pkg.allInPrice, isAllInTier, carsNeeded, effectiveGuestCount]);
+  }, [pkg.isNusaPenida, pkg.isActivity, pkg.priceOnRequest, pkg.price, pkg.allInPrice, isAllInTier, carsNeeded, effectiveGuestCount]);
 
   const formattedTotalPrice = pkg.priceOnRequest
     ? formatPackagePrice(pkg, currentLanguage)
@@ -207,11 +207,13 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
       ? (pkg.priceOnRequest
           ? `${formattedTotalPriceEn} (${effectiveGuestCount} person(s), All-In FastBoat, Lunch & Mineral Water)`
           : `${formattedTotalPriceEn} (${formatPackagePrice(pkg, 'en')} x ${effectiveGuestCount} pax, All-In FastBoat, Lunch & Mineral Water)`)
-      : pkg.isHoneymoon
-        ? `USD $${totalPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
-        : isAllInTier
-          ? `USD $${totalPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
-          : `USD $${totalPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''}, 10 hours, includes mineral water)`;
+      : pkg.isActivity
+        ? `${formattedTotalPriceEn} (${effectiveGuestCount} person(s), Safety Gear, Insurance & Mineral Water)`
+        : pkg.isHoneymoon
+          ? `USD $${totalPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
+          : isAllInTier
+            ? `USD $${totalPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
+            : `USD $${totalPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''}, 10 hours, includes mineral water)`;
 
     const waText = encodeURIComponent(
       `*BALI TOUR RESERVATION - BALIBESTTOUR*\n\n` +
@@ -220,7 +222,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
       `📅 *Tour Date:* ${fullFormattedDate}\n` +
       `👤 *Lead Guest Name:* ${guestName}\n` +
       `📱 *WhatsApp:* ${whatsappNumber}\n` +
-      `👥 *Number of Guests:* ${effectiveGuestCount} Person(s)${pkg.isHoneymoon || isAllInTier || pkg.isNusaPenida ? '' : ` (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})`}\n` +
+      `👥 *Number of Guests:* ${effectiveGuestCount} Person(s)${pkg.isHoneymoon || isAllInTier || pkg.isNusaPenida || pkg.isActivity ? '' : ` (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})`}\n` +
       `📍 *Pickup Location / Hotel:* ${pickupLocation}\n` +
       `💰 *Estimated Total:* ${rateSummary}\n` +
       (specialNotes ? `📝 *Special Requests:* ${specialNotes}\n\n` : `\n`) +
@@ -486,7 +488,9 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                           ? (pkg.priceOnRequest
                               ? (isId ? 'Harga spesial per pax (FastBoat PP, Makan Siang & Air Mineral)' : 'Special rate per pax (Return FastBoat, Lunch & Mineral Water)')
                               : (isId ? `${formatPackagePrice(pkg, currentLanguage)} / pax (All-In FastBoat, Lunch & Air Mineral)` : `${formatPackagePrice(pkg, currentLanguage)} / pax (All-In FastBoat, Lunch & Mineral Water)`))
-                          : isAllInTier
+                          : pkg.isActivity
+                            ? (isId ? 'Harga spesial per pax termasuk perlengkapan safety, asuransi & air mineral' : 'Special per-pax rate including safety gear, insurance & mineral water')
+                            : isAllInTier
                             ? (isId ? 'Minimal 2 orang (Include Ticket & Mineral Water)' : 'Minimum 2 persons (Includes Ticket & Mineral Water)')
                             : (isId ? 'Kapasitas s.d 5 orang per 1 mobil privat' : 'Capacity up to 5 persons per 1 private car')}
                     </div>
@@ -594,7 +598,9 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                     ? (isId ? `${effectiveGuestCount} org (3 Hari)` : `${effectiveGuestCount} guests (3 Days)`)
                     : pkg.isNusaPenida
                       ? `${effectiveGuestCount} pax (All-In FastBoat)`
-                      : isAllInTier
+                      : pkg.isActivity
+                        ? `${effectiveGuestCount} pax (Bali Activity)`
+                        : isAllInTier
                         ? (isId ? `${effectiveGuestCount} org (Include Ticket)` : `${effectiveGuestCount} pax (Include Ticket)`)
                         : `${effectiveGuestCount} org (${carsNeeded} mobil AC)`}
                 </span>
@@ -672,6 +678,11 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                     {pkg.id === 'nusa-penida-snorkeling' ? 'FastBoat PP + Boat' : 'FastBoat PP + Private Car'}
                   </span>
                 </div>
+              ) : pkg.isActivity ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-400">{isId ? 'Kategori:' : 'Category:'}</span>
+                  <span className="font-semibold text-white">Bali Activity</span>
+                </div>
               ) : (
                 <div className="flex items-center justify-between">
                   <span className="text-neutral-400">{isId ? 'Mobil Privat:' : 'Private Car:'}</span>
@@ -691,9 +702,11 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                 <span>
                   {pkg.isNusaPenida
                     ? 'Return FastBoat, Lunch, Tickets & Mineral Water'
-                    : isAllInTier
-                      ? 'Private AC Car, Tickets & Mineral Water'
-                      : 'Private AC Car, Driver, BBM & Mineral Water'}
+                    : pkg.isActivity
+                      ? 'Safety Gear, Guide, Insurance & Mineral Water'
+                      : isAllInTier
+                        ? 'Private AC Car, Tickets & Mineral Water'
+                        : 'Private AC Car, Driver, BBM & Mineral Water'}
                 </span>
               </div>
               <p className="text-emerald-400/90 text-[10px]">
@@ -701,7 +714,9 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                   ? (pkg.id === 'nusa-penida-snorkeling' || pkg.id === 'nusa-penida-special-snorkeling'
                       ? 'Snorkeling gear, insurance & documentation included.'
                       : 'Hotel/villa pick-up, FastBoat & insurance included.')
-                  : 'Hotel/villa pick-up & drop-off included.'}
+                  : pkg.isActivity
+                    ? 'Optional private AC hotel transfer available.'
+                    : 'Hotel/villa pick-up & drop-off included.'}
               </p>
             </div>
           </div>
@@ -717,7 +732,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             <p className="text-[10px] text-neutral-400 mt-0.5">
               {pkg.isHoneymoon
                 ? (isId ? `(3 Hari • ${pkg.priceNote})` : `(3 Days • ${pkg.priceNoteEn})`)
-                : pkg.isNusaPenida
+                : (pkg.isNusaPenida || pkg.isActivity)
                   ? (pkg.priceOnRequest
                       ? (isId ? 'Konsultasi harga terbaik via WhatsApp' : 'Confirm best rate via WhatsApp')
                       : `(${effectiveGuestCount} pax • ${formatPackagePrice(pkg, currentLanguage)} / pax)`)

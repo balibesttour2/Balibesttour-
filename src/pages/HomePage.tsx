@@ -4,6 +4,7 @@ import { ParadiseBaliSection } from '../components/ParadiseBaliSection';
 import { PackagesSection } from '../components/PackagesSection';
 import { NusaPenidaSection } from '../components/NusaPenidaSection';
 import { HoneymoonSection } from '../components/HoneymoonSection';
+import { ActivitySection } from '../components/ActivitySection';
 import { CarCharterSection } from '../components/CarCharterSection';
 import { AboutIntroSection } from '../components/AboutIntroSection';
 import { ArticlesSection } from '../components/ArticlesSection';
@@ -52,6 +53,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Dedicated 3-Day Honeymoon Packages Section */}
       <HoneymoonSection
+        packages={packages}
+        currentLanguage={currentLanguage}
+      />
+
+      {/* Dedicated Bali Activity Packages Section */}
+      <ActivitySection
         packages={packages}
         currentLanguage={currentLanguage}
       />
