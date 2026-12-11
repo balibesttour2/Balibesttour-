@@ -1111,9 +1111,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     image: 'https://images.unsplash.com/photo-1582959746698-660400376dd6?auto=format&fit=crop&w=1200&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1582959746698-660400376dd6?auto=format&fit=crop&w=1200&q=80',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1787397434/c67903ef-d494-4a2d-8614-e2e2964fc934.png',
-      'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
-      'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80'
+      'https://res.klook.com/image/upload/w_1200,q_85/activities/qweiykqz9gjmmwccnlh8.jpg',
+      'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=80,width=1200/tour_img/764a339230fbacf4764c71657971cf427747f3e80e4d9d3ba40fd5982b79ee8e.jpeg',
+      'https://dynamic-media.tacdn.com/media/photo-o/2e/f5/2d/28/caption.jpg?w=1200&h=800&s=1'
     ],
     description: 'Pacu adrenalin Anda menyusuri trek hutan tropis, gua terowongan naga, sungai, air terjun, dan pematang sawah Ubud dengan ATV Quad Bike (Single atau Tandem). Sudah termasuk helm & sepatu boots safety, instruktur profesional, makan siang buffet, fasilitas bilas & handuk, asuransi, dan air mineral.',
     descriptionEn: 'Ride an ATV Quad Bike (Single or Tandem) through lush Ubud jungle trails, dragon cave tunnels, muddy river tracks, waterfalls, and rice fields. Includes safety helmet & boots, professional guide, buffet lunch, shower & towel, insurance, and mineral water.',
@@ -1179,9 +1179,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     image: 'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1508166466920-f65aa51f727c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1760904652241-36ad6b4e752f?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1658355686821-f412c8397a0d?auto=format&fit=crop&w=1200&q=80'
+      'https://res.klook.com/image/upload/w_1200,q_85/activities/fr6ejt2d3lee5bccrcal.jpg',
+      'https://dynamic-media.tacdn.com/media/photo-o/2e/f5/f4/d8/caption.jpg?w=1200&h=800&s=1',
+      'https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=1200&q=80'
     ],
     description: 'Arungi serunya jeram Sungai Ayung Ubud selama kurang lebih 2 jam melewati ngarai tebing hijau, air terjun tersembunyi, dan ukiran batu relief Bali. Aman untuk pemula maupun keluarga, sudah termasuk perahu & dayung, jaket pelampung, pemandu sungai profesional, makan siang buffet, fasilitas bilas, asuransi, dan air mineral.',
     descriptionEn: 'Paddle down the scenic Ayung River in Ubud for 2 hours through lush rainforest gorges, hidden waterfalls, and carved stone cliff reliefs. Suitable for beginners and families—includes raft & paddles, life jacket, helm, expert river guide, buffet lunch, showers, insurance, and mineral water.',
@@ -1244,9 +1244,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     image: 'https://images.unsplash.com/photo-1505867798796-639ec7e8cdf5?auto=format&fit=crop&w=1200&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1505867798796-639ec7e8cdf5?auto=format&fit=crop&w=1200&q=80',
-      'https://plus.unsplash.com/premium_photo-1663089705266-11b95d2d0121?auto=format&fit=crop&w=1200&q=80',
-      'https://plus.unsplash.com/premium_photo-1664475361436-e37f6f2ba407?auto=format&fit=crop&w=1200&q=80',
-      '/assets/aistudio/image_e223d077.png'
+      'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=80,width=1200/tour_img/5bf1d11daf5d24e055a1aba89d9958432c2918a79764acd7bc56e3f3e3174690.jpg',
+      'https://res.klook.com/image/upload/w_1200,q_85/activities/wxept3yzget41zop2ol0.jpg',
+      'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=80,width=1200/tour_img/33617982efe529687d9f8c4c40d5a463d378fc6dc9b07df4cea0b1ec5cee6d3e.jpeg'
     ],
     description: 'Nikmati serunya beragam wahana air di Pantai Tanjung Benoa, Nusa Dua: Banana Boat, Jetski dengan instruktur, Parasailing Adventure, Rolling Donut, Flying Fish, hingga Seawalker. Bebas pilih paket satuan atau kombo hemat, lengkap dengan life jacket, loker, ruang bilas, asuransi, dan air mineral.',
     descriptionEn: 'Enjoy exciting ocean watersports at Tanjung Benoa Beach, Nusa Dua: Banana Boat, Guided Jetski, Parasailing Adventure, Rolling Donut, Flying Fish, and Seawalker. Customize single rides or combo packages—includes life jacket, safety briefing, locker, shower, insurance, and mineral water.',
@@ -1309,9 +1309,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     image: 'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
     galleryImages: [
       'https://res.cloudinary.com/ypvr42cl/image/upload/v1796565492/26237fb6-12f8-4bae-958f-152c4a71f59b.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1787397434/c67903ef-d494-4a2d-8614-e2e2964fc934.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767969/558720c6-5250-4840-877f-7baab5c6d63a.png',
-      'https://res.cloudinary.com/caqo7umz/image/upload/v1796974689/01995d6a-1c5d-4edd-b933-7eed519e05ad.png'
+      'https://images.unsplash.com/photo-1554481923-a6918bd997bc?auto=format&fit=crop&w=1200&q=80',
+      'https://dynamic-media.tacdn.com/media/photo-o/2e/f5/52/7d/caption.jpg?w=1200&h=800&s=1',
+      'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=80,width=1200/tour_img/cb7e9cdaf9816481223400c505773861dfb2ebeb8c26aa208ea2fc60451c5b64.png'
     ],
     description: 'Berayun di atas lembah hutan hijau dan terasering sawah Ubud yang ikonik! Nikmati akses ayunan ekstrem tunggal maupun tandem (couple), spot foto sangkar burung (bird nest), sky bed, dan batu tebing estetik dengan harness pengaman ganda, asuransi, dan air mineral.',
     descriptionEn: 'Soar high above lush Ubud tropical canyons and emerald rice terraces! Includes single and tandem jungle swings, iconic bird nests, sky beds, and scenic photo platforms with dual safety harnesses, insurance, and mineral water.',
