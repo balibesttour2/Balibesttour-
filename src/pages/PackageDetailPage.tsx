@@ -307,7 +307,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     ? (isId ? '3 Hari' : '3 Days')
                     : pkg.isNusaPenida
                       ? 'All-In FastBoat'
-                      : (isId ? 'Hingga 10 Jam' : 'Up to 10 Hours')}
+                      : (isId ? '10 Jam' : '10 Hours')}
                 </span>
                 <span className="text-[10px] text-neutral-400 block mt-1">
                   {pkg.isHoneymoon
@@ -587,15 +587,27 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
               <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>100% Private Tour — Tidak digabung dengan tamu lain</span>
+                  <span>
+                    {isId
+                      ? '100% Private Tour — Tidak digabung dengan tamu lain'
+                      : '100% Private Tour — Never combined with other guests'}
+                  </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Driver ramah, berlisensi, dan siap bantu foto estetik</span>
+                  <span>
+                    {isId
+                      ? 'Driver ramah, berlisensi, dan siap bantu foto estetik'
+                      : 'Friendly, licensed driver ready to assist with scenic photos'}
+                  </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Harga transparan tanpa biaya tersembunyi</span>
+                  <span>
+                    {isId
+                      ? 'Harga transparan tanpa biaya tersembunyi'
+                      : 'Transparent pricing with no hidden fees'}
+                  </span>
                 </li>
               </ul>
             </div>
@@ -628,7 +640,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                       ? `${isId ? pkg.duration : pkg.durationEn} • ${isId ? pkg.priceNote : pkg.priceNoteEn}`
                       : (pkg.allInPrice && selectedTier === 'all-in'
                           ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
-                          : (pkg.allInPrice ? 'Car Only • Up to 10 hours • Extra: $5/hr/car' : 'Up to 10 hours • Extra: $5/hr/car'))}
+                          : (pkg.allInPrice ? 'Car Only • 10 Hours • Extra: $5/hr/car' : '10 Hours • Extra: $5/hr/car'))}
                 </div>
 
                 {/* 2-Tier Price Selector (Desktop) */}

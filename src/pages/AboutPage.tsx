@@ -70,10 +70,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     },
     {
       icon: Clock,
-      title: isId ? 'Jadwal Fleksibel & Konsultasi 24/7' : 'Flexible Itinerary & 24/7 Support',
+      title: isId ? 'Durasi Trip 10 Jam & Konsultasi 24/7' : '10-Hour Trip Duration & 24/7 Support',
       desc: isId
-        ? 'Bebas atur waktu penjemputan atau sesuaikan destinasi favorit sesuai keinginan keluarga dan pasangan Anda.'
-        : 'Customize your daily schedule freely and get instant responsive travel support anytime via WhatsApp.',
+        ? 'Nikmati perjalanan privat nyaman berdurasi 10 jam dengan dukungan konsultasi admin responsif kapan saja via WhatsApp.'
+        : 'Enjoy a comfortable 10-hour private trip with responsive travel support anytime via WhatsApp.',
       color: 'bg-cyan-100 text-cyan-700 border-cyan-200',
     },
   ];

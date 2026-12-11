@@ -37,8 +37,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
         </h2>
         <p className="mt-2.5 text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
           {isId
-            ? 'Perjalanan privat ber-AC dengan driver ramah berpengalaman. Rute fleksibel tanpa biaya tersembunyi.'
-            : 'Private air-conditioned comfort with friendly local driver. Flexible itinerary with zero hidden fees.'}
+            ? 'Perjalanan privat ber-AC selama 10 jam dengan driver ramah berpengalaman tanpa biaya tersembunyi.'
+            : '10-hour private air-conditioned tour with friendly local driver and zero hidden fees.'}
         </p>
       </div>
 

@@ -211,7 +211,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
         ? `USD $${totalPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
         : isAllInTier
           ? `USD $${totalPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
-          : `USD $${totalPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''} up to 10 hours, includes mineral water)`;
+          : `USD $${totalPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''}, 10 hours, includes mineral water)`;
 
     const waText = encodeURIComponent(
       `*BALI TOUR RESERVATION - BALIBESTTOUR*\n\n` +
@@ -723,7 +723,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                       : `(${effectiveGuestCount} pax • ${formatPackagePrice(pkg, currentLanguage)} / pax)`)
                   : isAllInTier
                     ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Include Ticket)`)
-                    : (isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`)}
+                    : (isId ? `(${carsNeeded} mobil • 10 jam)` : `(${carsNeeded} car • 10 hours)`)}
             </p>
 
             {/* Desktop Sidebar Action Button */}

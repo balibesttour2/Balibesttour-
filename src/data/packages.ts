@@ -7,12 +7,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'UBUD HIGHLIGHTS',
     titleEn: 'UBUD HIGHLIGHTS',
     tag: 'Culture • Nature • Tradition',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 65,
     priceFormatted: 'USD $65',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 110,
     allInPriceNote: 'minimal 2 orang (Include Ticket)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket)',
@@ -44,16 +44,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     inclusionsEn: [
       'Private air-conditioned car',
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     exclusions: [
       'Entrance tickets, meals and personal expenses',
@@ -83,12 +81,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'ULUWATU & SUNSET',
     titleEn: 'ULUWATU & SUNSET',
     tag: 'Beaches • Temple • Sunset • Kecak Dance',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 60,
     priceFormatted: 'USD $60',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 130,
     allInPriceNote: 'minimal 2 orang (Include Ticket)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket)',
@@ -118,16 +116,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     inclusionsEn: [
       'Private air-conditioned car',
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     exclusions: [
       'Entrance tickets, Kecak Dance tickets, meals and personal expenses (for Car Only option)',
@@ -156,12 +152,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'LEMPUYANG TEMPLE',
     titleEn: 'LEMPUYANG TEMPLE',
     tag: 'The Iconic Gates of Heaven',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 60,
     priceFormatted: 'USD $60',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 110,
     allInPriceNote: 'minimal 2 orang (Include Ticket)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket)',
@@ -192,16 +188,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     inclusionsEn: [
       'Private air-conditioned car',
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     exclusions: [
       'Temple entrance, shuttle service, meals and personal expenses',
@@ -232,12 +226,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'LOVINA DOLPHIN EXPERIENCE',
     titleEn: 'LOVINA DOLPHIN EXPERIENCE',
     tag: 'Sunrise • Dolphins • Waterfalls • North Bali',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 75,
     priceFormatted: 'USD $75',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 130,
     allInPriceNote: 'minimal 2 orang (Include Ticket)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket)',
@@ -268,16 +262,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     inclusionsEn: [
       'Private air-conditioned car',
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     exclusions: [
       'Dolphin boat, entrance tickets, meals and personal expenses (for Car Only option)',
@@ -307,12 +299,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'JATILUWIH RICE TERRACES',
     titleEn: 'JATILUWIH RICE TERRACES',
     tag: 'UNESCO Heritage • Rice Terraces • Nature',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 65,
     priceFormatted: 'USD $65',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 110,
     allInPriceNote: 'minimal 2 orang (Include Ticket)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket)',
@@ -342,16 +334,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     inclusionsEn: [
       'Private air-conditioned car',
       'English-speaking driver',
       'Fuel included',
       'Mineral water included',
-      'Hotel/villa pick-up & drop-off',
-      'Flexible itinerary'
+      'Hotel/villa pick-up & drop-off'
     ],
     exclusions: [
       'Entrance tickets, meals and personal expenses',
@@ -382,12 +372,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'MOUNT BATUR JEEP TOUR',
     titleEn: 'MOUNT BATUR JEEP TOUR',
     tag: '4WD Sunrise • Black Lava • Kintamani',
-    duration: 'Hingga 10 Jam (Full Day)',
-    durationEn: 'Up to 10 hours',
+    duration: '10 Jam',
+    durationEn: '10 Hours',
     price: 65,
     priceFormatted: 'USD $65',
-    priceNote: '/ mobil (hingga 10 jam)',
-    priceNoteEn: '/ car (up to 10 hours)',
+    priceNote: '/ mobil (10 jam)',
+    priceNoteEn: '/ car (10 hours)',
     allInPrice: 160,
     allInPriceNote: 'minimal 2 orang (Include Ticket & 4WD Jeep)',
     allInPriceNoteEn: 'minimum 2 persons (Include Ticket & 4WD Jeep)',
@@ -425,16 +415,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'Driver berpengalaman berbahasa Inggris',
       'BBM sudah termasuk',
       'Air mineral gratis (Mineral water)',
-      'Bantuan foto & video estetik di spot Jeep',
-      'Jadwal perjalanan fleksibel'
+      'Bantuan foto & video estetik di spot Jeep'
     ],
     inclusionsEn: [
       'Private air-conditioned hotel/villa pick-up & drop-off',
       'English-speaking private driver',
       'Fuel included',
       'Mineral water included',
-      'Photo & video assistance at Jeep viewpoints',
-      'Flexible itinerary'
+      'Photo & video assistance at Jeep viewpoints'
     ],
     exclusions: [
       'Sewa unit 4WD Jeep Gunung Batur (dibantu reservasi oleh driver), tiket masuk Kintamani, makan & pengeluaran pribadi',
@@ -485,8 +473,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790767969/558720c6-5250-4840-877f-7baab5c6d63a.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1790771595/3fa8842f-aa2a-4672-b70c-fbabe682af19.png'
     ],
-    description: 'Paket honeymoon 3 hari romantis & seru di Bali untuk 2 orang: mulai dari petualangan Ubud & ATV Ride di hari pertama, panorama Tanah Lot & Jatiluwih di hari kedua, hingga pesona GWK, Pantai Pandawa, Uluwatu, dan relaksasi Massage di hari ketiga.',
-    descriptionEn: 'A romantic 3-day Bali honeymoon journey for 2 persons combining Ubud culture & ATV adventure on Day 1, scenic Highlands & Tanah Lot sunset on Day 2, and GWK, Pandawa Beach, Uluwatu & relaxing Massage on Day 3.',
+    description: 'Paket honeymoon 3 hari romantis & seru di Bali untuk 2 orang: mulai dari petualangan Ubud & ATV Ride di hari pertama, panorama Tanah Lot & Jatiluwih di hari kedua, hingga pesona GWK, Pantai Pandawa, Uluwatu, dan relaksasi Balinese Massage durasi 1 jam di hari ketiga.',
+    descriptionEn: 'A romantic 3-day Bali honeymoon journey for 2 persons combining Ubud culture & ATV adventure on Day 1, scenic Highlands & Tanah Lot sunset on Day 2, and GWK, Pandawa Beach, Uluwatu & relaxing 1-Hour Balinese Massage on Day 3.',
     destinations: [
       'Batuan Temple',
       'ATV Ride',
@@ -498,7 +486,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'GWK',
       'Pandawa Beach',
       'Uluwatu',
-      'Massage'
+      'Balinese Massage (1 Hour)'
     ],
     inclusions: [
       'Mobil privat ber-AC selama 3 hari tour',
@@ -506,7 +494,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'BBM sudah termasuk',
       'Air mineral (Mineral water included)',
       'Antar-jemput hotel/villa',
-      'Aktivitas ATV Ride & Spa Massage sesuai itinerary'
+      'Aktivitas ATV Ride & Balinese Massage durasi 1 jam sesuai itinerary'
     ],
     inclusionsEn: [
       'Private air-conditioned car for 3 days',
@@ -514,7 +502,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'Fuel included',
       'Mineral water included',
       'Hotel/villa pick-up & drop-off',
-      'ATV Ride & relaxing Massage as per itinerary'
+      'ATV Ride & 1-Hour Balinese Massage as per itinerary'
     ],
     exclusions: [
       'Hotel/akomodasi, tiket pesawat, makan siang/malam, dan pengeluaran pribadi',
@@ -546,13 +534,13 @@ export const TOUR_PACKAGES: TourPackage[] = [
         dayEn: 'Day 3',
         title: 'South Bali & Relaxation',
         titleEn: 'South Bali & Relaxation',
-        spots: ['GWK', 'Pandawa Beach', 'Uluwatu', 'Massage']
+        spots: ['GWK', 'Pandawa Beach', 'Uluwatu', 'Balinese Massage (1 Hour)']
       }
     ],
     itinerary: [
       { time: 'Day 1 — Ubud Trip', activity: 'Batuan Temple • ATV Ride • Royal Palace (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Batuan Temple • ATV Ride • Royal Palace (includes private AC car, driver, fuel & mineral water)' },
       { time: 'Day 2 — Tanah Lot Trip', activity: 'Hidden Gem • Ulun Danu Temple • Jatiluwih • Tanah Lot (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Hidden Gem • Ulun Danu Temple • Jatiluwih • Tanah Lot (includes private AC car, driver, fuel & mineral water)' },
-      { time: 'Day 3 — South Bali', activity: 'GWK • Pandawa Beach • Uluwatu • Massage (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'GWK • Pandawa Beach • Uluwatu • Massage (includes private AC car, driver, fuel & mineral water)' }
+      { time: 'Day 3 — South Bali', activity: 'GWK • Pandawa Beach • Uluwatu • Balinese Massage (1 Hour) (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'GWK • Pandawa Beach • Uluwatu • Balinese Massage (1 Hour) (includes private AC car, driver, fuel & mineral water)' }
     ]
   },
   {
@@ -742,14 +730,14 @@ export const TOUR_PACKAGES: TourPackage[] = [
           'Watersport (Banana Boat + Jetski)',
           'GWK',
           'Uluwatu Kecak',
-          'Massage (Balinese Massage 1 Hour)'
+          'Balinese Massage (1 Hour)'
         ]
       }
     ],
     itinerary: [
       { time: 'Day 1 — Ubud & Jeep Sunrise', activity: 'Tirta Empul • Royal Palace • Swing • Jeep Sunrise (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Tirta Empul • Royal Palace • Swing • Jeep Sunrise (includes private AC car, driver, fuel & mineral water)' },
       { time: 'Day 2 — North Bali', activity: 'Lovina • Banyumala Waterfall • Ulun Danu (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Lovina • Banyumala Waterfall • Ulun Danu (includes private AC car, driver, fuel & mineral water)' },
-      { time: 'Day 3 — Watersport, Kecak & Spa', activity: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage 1 Hour (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage 1 Hour (includes private AC car, driver, fuel & mineral water)' }
+      { time: 'Day 3 — Watersport, Kecak & Spa', activity: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage (1 Hour) (termasuk mobil AC privat, driver, BBM & air mineral)', activityEn: 'Watersport (Banana Boat + Jetski) • GWK • Uluwatu Kecak • Balinese Massage (1 Hour) (includes private AC car, driver, fuel & mineral water)' }
     ]
   },
   {
