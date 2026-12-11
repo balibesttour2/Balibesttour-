@@ -61,6 +61,14 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <Link
+                to="/paket-honeymoon"
+                className="hover:text-amber-400 transition block font-medium"
+              >
+                {isId ? 'Paket Honeymoon 3 Hari' : '3-Day Honeymoon Packages'}
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/hubungi-kami"
                 className="hover:text-amber-400 transition block"
               >

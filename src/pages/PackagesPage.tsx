@@ -28,19 +28,21 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
   packages,
 }) => {
   const isId = currentLanguage === 'id';
-  const [activeTab, setActiveTab] = useState<'tour' | 'car'>('tour');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'tour' | 'honeymoon'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const filteredPackages = useMemo(() => {
-    if (!searchQuery.trim()) return packages;
-    const query = searchQuery.toLowerCase();
     return packages.filter((pkg) => {
+      if (activeCategory === 'tour' && pkg.isHoneymoon) return false;
+      if (activeCategory === 'honeymoon' && !pkg.isHoneymoon) return false;
+      if (!searchQuery.trim()) return true;
+      const query = searchQuery.toLowerCase();
       const matchTitle = pkg.title.toLowerCase().includes(query) || pkg.titleEn.toLowerCase().includes(query);
       const matchDest = pkg.destinations.some((d) => d.toLowerCase().includes(query));
       const matchDesc = pkg.description.toLowerCase().includes(query) || pkg.descriptionEn.toLowerCase().includes(query);
       return matchTitle || matchDest || matchDesc;
     });
-  }, [packages, searchQuery]);
+  }, [packages, searchQuery, activeCategory]);
 
   return (
     <div className="w-full">
@@ -55,9 +57,45 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
         packages={packages}
       />
 
-      <section className="pt-10 sm:pt-14 pb-4 px-4 sm:px-6 lg:px-8 max-w-[1560px] mx-auto">
-        {/* Search Input Box */}
-        <div className="max-w-xl mx-auto flex flex-col sm:flex-row gap-3 mb-10">
+      <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-[1560px] mx-auto">
+        {/* Category Filter Tabs & Search Input Box */}
+        <div className="max-w-3xl mx-auto flex flex-col gap-4 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveCategory('all')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeCategory === 'all'
+                  ? 'bg-neutral-900 text-white shadow-sm'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              {isId ? 'Semua Paket' : 'All Packages'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('tour')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeCategory === 'tour'
+                  ? 'bg-amber-500 text-neutral-950 shadow-sm'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              {isId ? 'Private Day Tour' : 'Private Day Tours'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('honeymoon')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeCategory === 'honeymoon'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              {isId ? 'Paket Honeymoon (3 Hari)' : 'Honeymoon Packages (3 Days)'}
+            </button>
+          </div>
+
           <div className="relative flex-1">
             <Search className="w-5 h-5 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
@@ -115,16 +153,32 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                   <p className="text-xs text-neutral-600 leading-relaxed mb-3.5 line-clamp-2">
                     {isId ? pkg.description : pkg.descriptionEn}
                   </p>
+                  <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{isId ? 'Termasuk AC, BBM & Air Mineral' : 'Includes AC Car, Fuel & Mineral Water'}</span>
+                  </div>
                 </div>
               </div>
               <div className="p-4 sm:p-5 pt-3 border-t border-neutral-100 bg-neutral-50/60 flex items-center justify-between gap-2">
                 <div>
                   <span className="text-[10px] text-neutral-500 block">
-                    {isId ? 'Harga Private' : 'Private Rate'}
+                    {pkg.isHoneymoon
+                      ? (isId ? 'Harga Couple' : 'Couple Rate')
+                      : (isId ? 'Harga Private' : 'Private Rate')}
                   </span>
                   <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
-                    USD ${pkg.price} <span className="text-[10px] text-neutral-500 font-normal">/ car</span>
+                    USD ${pkg.price}{' '}
+                    <span className="text-[10px] text-neutral-500 font-normal">
+                      {isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car'}
+                    </span>
                   </div>
+                  {pkg.allInPrice && (
+                    <div className="text-[10px] font-bold text-amber-700 mt-0.5">
+                      {isId
+                        ? `Include Tiket: USD $${pkg.allInPrice} (min. 2 org)`
+                        : `Inc. Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
+                    </div>
+                  )}
                 </div>
                 <Link
                   to={`/paket/${pkg.id}`}

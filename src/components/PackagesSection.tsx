@@ -125,7 +125,9 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 font-medium truncate">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="truncate">Hotel/villa pick-up & drop-off</span>
+                    <span className="truncate">
+                      {isId ? 'Hotel pick-up & Air mineral' : 'Hotel pick-up & Mineral water'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -138,8 +140,18 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
                   {isId ? 'Mulai dari' : 'Starting from'}
                 </span>
                 <div className="text-base sm:text-lg font-extrabold text-neutral-900 leading-tight">
-                  USD ${pkg.price} <span className="text-[11px] text-neutral-500 font-normal">/ car</span>
+                  USD ${pkg.price}{' '}
+                  <span className="text-[11px] text-neutral-500 font-normal">
+                    {isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car'}
+                  </span>
                 </div>
+                {pkg.allInPrice && (
+                  <div className="text-[10px] font-bold text-amber-700 mt-0.5">
+                    {isId
+                      ? `Include Tiket: USD $${pkg.allInPrice} (min. 2 org)`
+                      : `Inc. Ticket: USD $${pkg.allInPrice} (min. 2 pax)`}
+                  </div>
+                )}
               </div>
 
               {/* Compact Button "Detail & Pesan" */}

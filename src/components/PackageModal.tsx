@@ -93,7 +93,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
                 {isId ? 'Biaya Private Tour' : 'Private Tour Rate'}
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
-                USD $45
+                USD ${pkg.price}
                 <span className="text-xs sm:text-sm font-normal text-neutral-600 ml-2">
                   {isId ? pkg.priceNote : pkg.priceNoteEn}
                 </span>

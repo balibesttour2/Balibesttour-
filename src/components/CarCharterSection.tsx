@@ -17,11 +17,18 @@ export const CarCharterSection: React.FC<CarCharterSectionProps> = ({ currentLan
 
   return (
     <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1560px] mx-auto">
-        <div className="flex items-center gap-3 mb-10">
-            <Car className="w-8 h-8 text-amber-600" />
-            <h2 className="text-3xl font-extrabold text-neutral-900">
-                {isId ? 'Sewa Mobil' : 'Car Charter'}
-            </h2>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-10">
+            <div className="flex items-center gap-3">
+              <Car className="w-8 h-8 text-amber-600" />
+              <h2 className="text-3xl font-extrabold text-neutral-900">
+                  {isId ? 'Sewa Mobil' : 'Car Charter'}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-emerald-800 font-semibold bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+              {isId
+                ? '✓ Termasuk Driver, BBM & Air Mineral'
+                : '✓ Includes Driver, Fuel & Mineral Water'}
+            </p>
         </div>
         
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">

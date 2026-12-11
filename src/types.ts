@@ -2,6 +2,8 @@ export type Language = 'id' | 'en';
 
 export interface TourPackage {
   id: string;
+  category?: 'tour' | 'honeymoon';
+  isHoneymoon?: boolean;
   title: string;
   titleEn: string;
   tag: string;
@@ -11,6 +13,15 @@ export interface TourPackage {
   priceFormatted?: string;
   priceNote: string;
   priceNoteEn: string;
+  priceUnit?: string;
+  priceUnitEn?: string;
+  allInPrice?: number;
+  allInPriceNote?: string;
+  allInPriceNoteEn?: string;
+  allInInclusions?: string[];
+  allInInclusionsEn?: string[];
+  rateLabel?: string;
+  rateLabelEn?: string;
   rating: number;
   reviewsCount: number;
   image: string;
@@ -28,6 +39,13 @@ export interface TourPackage {
   ctaTextEn?: string;
   surchargeNote?: string;
   surchargeNoteEn?: string;
+  dayByDay?: {
+    day: string;
+    dayEn: string;
+    title: string;
+    titleEn: string;
+    spots: string[];
+  }[];
   itinerary: {
     time: string;
     activity: string;

@@ -39,7 +39,12 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
   // Find package by ID, or fallback to first package
   const pkg = packages.find((p) => p.id === id) || packages[0];
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
+  const [selectedTier, setSelectedTier] = useState<'car' | 'all-in'>('car');
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setSelectedTier('car');
+  }, [pkg?.id]);
 
   const galleryPhotos = pkg?.galleryImages && pkg.galleryImages.length > 0 ? pkg.galleryImages : [];
 
@@ -136,7 +141,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-white">
                   <div className="inline-flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold mb-1.5">
                     <Car className="w-4 h-4" />
-                    <span>🚗 PRIVATE TOUR</span>
+                    <span>{pkg.isHoneymoon ? '💑 HONEYMOON PACKAGE' : '🚗 PRIVATE TOUR'}</span>
                     <span>•</span>
                     <Clock className="w-4 h-4 ml-1" />
                     <span>{isId ? pkg.duration : pkg.durationEn}</span>
@@ -246,7 +251,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
             <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-white max-w-4xl">
               <div className="inline-flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">
                 <Car className="w-4 h-4" />
-                <span>🚗 PRIVATE TOUR</span>
+                <span>{pkg.isHoneymoon ? '💑 HONEYMOON PACKAGE' : '🚗 PRIVATE TOUR'}</span>
                 <span>•</span>
                 <Clock className="w-4 h-4 ml-1" />
                 <span>{isId ? pkg.duration : pkg.durationEn}</span>
@@ -268,21 +273,68 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3.5">
               <div>
                 <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider block">
-                  🚗 PRIVATE TOUR RATE
+                  {isId ? (pkg.rateLabel || '🚗 PRIVATE TOUR RATE') : (pkg.rateLabelEn || '🚗 PRIVATE TOUR RATE')}
                 </span>
                 <div className="text-2xl font-extrabold text-neutral-900 mt-0.5">
-                  USD ${pkg.price} <span className="text-xs text-neutral-500 font-normal">/ car</span>
+                  USD ${pkg.allInPrice && selectedTier === 'all-in' ? pkg.allInPrice : pkg.price}{' '}
+                  <span className="text-xs text-neutral-500 font-normal">
+                    {pkg.allInPrice && selectedTier === 'all-in'
+                      ? (isId ? '/ min. 2 org' : '/ min. 2 pax')
+                      : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
+                  </span>
                 </div>
               </div>
               <div className="text-right">
                 <span className="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200/60 inline-block">
-                  {isId ? 'Hingga 10 Jam' : 'Up to 10 Hours'}
+                  {pkg.isHoneymoon ? (isId ? '3 Hari' : '3 Days') : (isId ? 'Hingga 10 Jam' : 'Up to 10 Hours')}
                 </span>
                 <span className="text-[10px] text-neutral-400 block mt-1">
-                  Extra: $5/hour/car
+                  {pkg.isHoneymoon
+                    ? (isId ? pkg.priceNote : pkg.priceNoteEn)
+                    : (pkg.allInPrice && selectedTier === 'all-in'
+                        ? (isId ? 'Include Ticket' : 'Ticket Included')
+                        : 'Extra: $5/hour/car')}
                 </span>
               </div>
             </div>
+
+            {/* 2-Tier Price Selector (Mobile) */}
+            {pkg.allInPrice && (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedTier('car')}
+                  className={`p-2.5 rounded-2xl border text-left transition cursor-pointer ${
+                    selectedTier === 'car'
+                      ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
+                      : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                  }`}
+                >
+                  <div className="text-[10px] font-bold uppercase text-neutral-500">
+                    {isId ? 'Harga 1 • Mobil' : 'Option 1 • Car Only'}
+                  </div>
+                  <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
+                    USD ${pkg.price} <span className="text-[10px] font-normal text-neutral-500">/ car</span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedTier('all-in')}
+                  className={`p-2.5 rounded-2xl border text-left transition cursor-pointer ${
+                    selectedTier === 'all-in'
+                      ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600'
+                      : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                  }`}
+                >
+                  <div className="text-[10px] font-bold uppercase text-emerald-700">
+                    {isId ? 'Harga 2 • Inc. Tiket' : 'Option 2 • Inc. Ticket'}
+                  </div>
+                  <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
+                    USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min 2</span>
+                  </div>
+                </button>
+              </div>
+            )}
 
             {/* Surcharge Note if present */}
             {pkg.surchargeNote && (
@@ -304,11 +356,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
               </div>
               <div className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Hotel Pick-up & Drop-off</span>
+                <span>{isId ? 'Air Mineral Gratis' : 'Mineral Water Included'}</span>
               </div>
               <div className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Flexible Itinerary</span>
+                <span>Hotel Pick-up & Drop-off</span>
               </div>
             </div>
 
@@ -386,6 +438,21 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                     </li>
                   ))}
                 </ul>
+                {pkg.allInPrice && (
+                  <div className="mt-3 pt-3 border-t border-emerald-100 bg-emerald-50/70 p-3 rounded-xl text-xs text-emerald-900 space-y-1">
+                    <div className="font-bold">
+                      {isId
+                        ? `Pilihan Harga 2 — USD $${pkg.allInPrice} (${pkg.allInPriceNote})`
+                        : `Option 2 — USD $${pkg.allInPrice} (${pkg.allInPriceNoteEn})`}
+                    </div>
+                    {(isId ? (pkg.allInInclusions || []) : (pkg.allInInclusionsEn || [])).map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-1.5 text-[11px]">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* EXCLUDED & EXTRA */}
@@ -395,22 +462,24 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   <span>EXCLUDED</span>
                 </div>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-700">
-                  {(pkg.exclusionsEn || pkg.exclusions || []).map((exc, i) => (
+                  {(isId ? (pkg.exclusions || []) : (pkg.exclusionsEn || pkg.exclusions || [])).map((exc, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-rose-500 font-bold">•</span>
                       <span>{exc}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4 pt-3 border-t border-rose-100 bg-amber-50 p-3 rounded-xl border border-amber-200/70 text-xs font-semibold text-neutral-800">
-                  ⏱️ Extra hour: <strong>USD $5/hour/car</strong>
-                </div>
+                {pkg.extraHourNote && (
+                  <div className="mt-4 pt-3 border-t border-rose-100 bg-amber-50 p-3 rounded-xl border border-amber-200/70 text-xs font-semibold text-neutral-800">
+                    ⏱️ {isId ? pkg.extraHourNote : (pkg.extraHourNoteEn || pkg.extraHourNote)}
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Daily Itinerary Timeline */}
+            {/* Daily Itinerary Timeline (or 3-Day Honeymoon Breakdown) */}
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-neutral-200 shadow-xs space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900 flex items-center gap-2">
                   <Clock className="w-5 h-5 text-amber-600" />
                   <span>{isId ? 'Rencana Perjalanan (Itinerary)' : 'Daily Itinerary Timeline'}</span>
@@ -419,6 +488,32 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                   {isId ? pkg.duration : pkg.durationEn}
                 </span>
               </div>
+
+              {pkg.dayByDay && pkg.dayByDay.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {pkg.dayByDay.map((dayItem, dIdx) => (
+                    <div
+                      key={dIdx}
+                      className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-2.5"
+                    >
+                      <div className="text-xs font-extrabold text-amber-800 uppercase tracking-wider">
+                        {isId ? dayItem.day : dayItem.dayEn}
+                      </div>
+                      <div className="text-sm font-bold text-neutral-900">
+                        {isId ? dayItem.title : dayItem.titleEn}
+                      </div>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-700">
+                        {dayItem.spots.map((spot, sIdx) => (
+                          <li key={sIdx} className="flex items-start gap-2">
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                            <span>{spot}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="border-l-2 border-amber-400/80 ml-3 pl-5 space-y-6">
                 {pkg.itinerary.map((item, idx) => (
@@ -464,14 +559,72 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
               {/* Header Price */}
               <div className="border-b border-neutral-100 pb-5">
                 <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
-                  🚗 PRIVATE TOUR RATE
+                  {isId ? (pkg.rateLabel || '🚗 PRIVATE TOUR RATE') : (pkg.rateLabelEn || '🚗 PRIVATE TOUR RATE')}
                 </span>
                 <div className="text-3xl sm:text-4xl font-extrabold text-neutral-900 mt-1">
-                  USD ${pkg.price} <span className="text-sm text-neutral-500 font-normal">/ car</span>
+                  USD ${pkg.allInPrice && selectedTier === 'all-in' ? pkg.allInPrice : pkg.price}{' '}
+                  <span className="text-sm text-neutral-500 font-normal">
+                    {pkg.allInPrice && selectedTier === 'all-in'
+                      ? (isId ? '/ min. 2 orang' : '/ min. 2 persons')
+                      : (isId ? pkg.priceUnit || '/ car' : pkg.priceUnitEn || '/ car')}
+                  </span>
                 </div>
                 <div className="text-xs text-amber-700 mt-1 font-semibold">
-                  Up to 10 hours • Extra: $5/hr/car
+                  {pkg.isHoneymoon
+                    ? (isId ? `3 Hari • ${pkg.priceNote}` : `3 Days • ${pkg.priceNoteEn}`)
+                    : (pkg.allInPrice && selectedTier === 'all-in'
+                        ? (isId ? pkg.allInPriceNote : pkg.allInPriceNoteEn)
+                        : 'Up to 10 hours • Extra: $5/hr/car')}
                 </div>
+
+                {/* 2-Tier Price Selector (Desktop) */}
+                {pkg.allInPrice && (
+                  <div className="grid grid-cols-1 gap-2 mt-4">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTier('car')}
+                      className={`p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${
+                        selectedTier === 'car'
+                          ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
+                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-[11px] font-bold text-neutral-500 uppercase">
+                          {isId ? 'Harga 1 • Sewa Mobil Privat' : 'Option 1 • Private Car Only'}
+                        </div>
+                        <div className="text-xs text-neutral-600">
+                          {isId ? 'Mobil AC, Driver, BBM & Air Mineral' : 'AC Car, Driver, Fuel & Mineral Water'}
+                        </div>
+                      </div>
+                      <div className="text-base font-extrabold text-neutral-900 shrink-0 ml-2">
+                        USD ${pkg.price}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTier('all-in')}
+                      className={`p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${
+                        selectedTier === 'all-in'
+                          ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600'
+                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-[11px] font-bold text-emerald-700 uppercase">
+                          {isId ? 'Harga 2 • Include Ticket' : 'Option 2 • Include Ticket'}
+                        </div>
+                        <div className="text-xs text-neutral-600">
+                          {isId ? 'Minimal 2 orang • Tiket & Air Mineral' : 'Min. 2 persons • Tickets & Mineral Water'}
+                        </div>
+                      </div>
+                      <div className="text-base font-extrabold text-emerald-800 shrink-0 ml-2">
+                        USD ${pkg.allInPrice}
+                      </div>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Surcharge Note if present */}
@@ -490,12 +643,18 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Fuel & Hotel/villa pick-up & drop-off included</span>
+                  <span>Fuel, Hotel/villa pick-up & drop-off included</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Flexible itinerary & photo assistance</span>
+                  <span>{isId ? 'Termasuk air mineral (Mineral water included)' : 'Mineral water included'}</span>
                 </div>
+                {pkg.allInPrice && selectedTier === 'all-in' && (
+                  <div className="flex items-center gap-2 text-emerald-800 font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{isId ? 'Sudah termasuk tiket masuk wisata' : 'Entrance tickets included'}</span>
+                  </div>
+                )}
               </div>
 
               {/* PRIMARY CTA BUTTON */}
@@ -529,7 +688,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
               <div className="flex flex-col items-center gap-1.5">
                 <a
                   href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(
-                    `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (USD $${pkg.price} / car)*. Please let me know driver and schedule availability. Thank you!`
+                    `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (${
+                      pkg.allInPrice && selectedTier === 'all-in'
+                        ? `USD $${pkg.allInPrice} min. 2 persons - Include Ticket`
+                        : `USD $${pkg.price} ${pkg.priceUnitEn || '/ car'}`
+                    })*. Please let me know driver and schedule availability. Thank you!`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -540,7 +703,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
                 </a>
                 <a
                   href={`https://wa.me/${COMPANY_INFO.whatsapp2}?text=${encodeURIComponent(
-                    `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (USD $${pkg.price} / car)*. Please let me know driver and schedule availability. Thank you!`
+                    `Hello BaliBestTour, I would like to inquire or book: *${pkg.titleEn || pkg.title} (${
+                      pkg.allInPrice && selectedTier === 'all-in'
+                        ? `USD $${pkg.allInPrice} min. 2 persons - Include Ticket`
+                        : `USD $${pkg.price} ${pkg.priceUnitEn || '/ car'}`
+                    })*. Please let me know driver and schedule availability. Thank you!`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -561,6 +728,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({
         onClose={() => setIsCalendarModalOpen(false)}
         pkg={pkg}
         currentLanguage={currentLanguage}
+        initialTier={selectedTier}
       />
 
       {/* 4. Fullscreen Lightbox for Multi-Photo Packages */}

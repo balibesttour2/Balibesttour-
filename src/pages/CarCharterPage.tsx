@@ -26,6 +26,11 @@ export const CarCharterPage: React.FC<CarCharterPageProps> = ({ currentLanguage,
         packages={packages}
       />
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1560px] mx-auto">
+        <div className="mb-8 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold text-center">
+          {isId
+            ? '✓ Setiap sewa mobil sudah termasuk Mobil Ber-AC, Driver Berpengalaman, BBM, dan Air Mineral (Mineral Water)'
+            : '✓ Every car charter includes Air-Conditioned Vehicle, Experienced Driver, Fuel, and Mineral Water'}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {CARS.map((car) => (
                 <div key={car.id} className="bg-white p-6 rounded-3xl border border-neutral-200 shadow-sm text-center flex flex-col justify-between">

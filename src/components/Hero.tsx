@@ -78,41 +78,41 @@ export const Hero: React.FC<HeroProps> = ({
         id="hero-rounded-banner"
         className="w-full max-w-[1560px] mx-auto min-h-[580px] sm:min-h-[640px] md:min-h-[720px] lg:min-h-[780px] xl:min-h-[820px] rounded-[24px] sm:rounded-[32px] md:rounded-[38px] overflow-hidden relative shadow-2xl flex flex-col justify-between border border-black/5"
       >
-        {/* Background Slideshow with Smooth Crossfade & Immediate LCP Paint */}
+        {/* Background Slideshow with Smooth Horizontal Slide & Immediate LCP Paint */}
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-neutral-950">
-          {HERO_SLIDES.map((slide, index) => {
-            const isActive = index === currentSlide;
-            const isFirst = index === 0;
+          <div
+            className="flex h-full w-full transition-transform duration-700 ease-in-out will-change-transform"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {HERO_SLIDES.map((slide, index) => {
+              const isActive = index === currentSlide;
+              const isFirst = index === 0;
 
-            // Only mount secondary images when needed to prevent mobile network congestion
-            if (!isFirst && !loadSecondarySlides) {
-              return null;
-            }
-
-            return (
-              <div
-                key={slide.id}
-                className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                }`}
-              >
-                <img
-                  src={getOptimizedCloudinaryUrl(slide.url, { width: 1920, quality: 'auto:best' })}
-                  srcSet={getCloudinarySrcSet(slide.url, [1080, 1440, 1920, 2400], { quality: 'auto:best' })}
-                  sizes="100vw"
-                  alt={slide.alt}
-                  width="1920"
-                  height="1080"
-                  className={`w-full h-full object-cover object-center transition-transform duration-7000 ease-out ${
-                    isActive ? 'scale-105' : 'scale-100'
-                  }`}
-                  loading={isFirst ? 'eager' : 'lazy'}
-                  fetchPriority={isFirst ? 'high' : 'low'}
-                  decoding={isFirst ? 'sync' : 'async'}
-                />
-              </div>
-            );
-          })}
+              return (
+                <div
+                  key={slide.id}
+                  className="relative w-full h-full shrink-0 overflow-hidden"
+                >
+                  {(isFirst || loadSecondarySlides) && (
+                    <img
+                      src={getOptimizedCloudinaryUrl(slide.url, { width: 1920, quality: 'auto:best' })}
+                      srcSet={getCloudinarySrcSet(slide.url, [1080, 1440, 1920, 2400], { quality: 'auto:best' })}
+                      sizes="100vw"
+                      alt={slide.alt}
+                      width="1920"
+                      height="1080"
+                      className={`w-full h-full object-cover object-center transition-transform duration-7000 ease-out ${
+                        isActive ? 'scale-105' : 'scale-100'
+                      }`}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      fetchPriority={isFirst ? 'high' : 'low'}
+                      decoding={isFirst ? 'sync' : 'async'}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
 
           {/* Cinematic Vignette & Readability Gradient Overlays */}
           <div className="absolute inset-0 bg-black/25 z-10" />

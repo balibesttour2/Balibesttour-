@@ -25,6 +25,7 @@ interface BookingCalendarModalProps {
   onClose: () => void;
   pkg: TourPackage;
   currentLanguage: Language;
+  initialTier?: 'car' | 'all-in';
 }
 
 export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
@@ -32,11 +33,17 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
   onClose,
   pkg,
   currentLanguage,
+  initialTier = 'car',
 }) => {
   const isId = currentLanguage === 'id';
 
   // Step state: 'date' or 'details'
   const [activeTab, setActiveTab] = useState<'date' | 'details'>('date');
+  const [selectedTier, setSelectedTier] = useState<'car' | 'all-in'>(initialTier);
+
+  React.useEffect(() => {
+    setSelectedTier(initialTier);
+  }, [initialTier, isOpen]);
 
   // Today's date reference
   const today = useMemo(() => new Date(), []);
@@ -128,14 +135,23 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
     }
   };
 
-  // Car Count Calculation (up to 5 guests per private car)
+  const isAllInTier = Boolean(pkg.allInPrice && selectedTier === 'all-in');
+  const effectiveGuestCount = isAllInTier ? Math.max(2, guestCount) : guestCount;
+
+  // Car / Couple Unit Calculation
   const carsNeeded = useMemo(() => {
-    return Math.max(1, Math.ceil(guestCount / 5));
-  }, [guestCount]);
+    if (pkg.isHoneymoon) {
+      return Math.max(1, Math.ceil(effectiveGuestCount / 2));
+    }
+    return Math.max(1, Math.ceil(effectiveGuestCount / 5));
+  }, [effectiveGuestCount, pkg.isHoneymoon]);
 
   const totalUsdPrice = useMemo(() => {
+    if (isAllInTier && pkg.allInPrice) {
+      return Math.round((pkg.allInPrice / 2) * effectiveGuestCount);
+    }
     return pkg.price * carsNeeded;
-  }, [pkg.price, carsNeeded]);
+  }, [pkg.price, pkg.allInPrice, isAllInTier, carsNeeded, effectiveGuestCount]);
 
   // Formatted Date String
   const formattedStartingDate = useMemo(() => {
@@ -175,6 +191,12 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
     const packageTitle = pkg.titleEn || pkg.title;
     const packageDuration = pkg.durationEn || pkg.duration;
 
+    const rateSummary = pkg.isHoneymoon
+      ? `USD $${totalUsdPrice} (${pkg.priceNoteEn}, 3 days, includes mineral water)`
+      : isAllInTier
+        ? `USD $${totalUsdPrice} (Option 2: Include Ticket for ${effectiveGuestCount} persons, includes mineral water)`
+        : `USD $${totalUsdPrice} (Option 1: ${carsNeeded} private car${carsNeeded > 1 ? 's' : ''} up to 10 hours, includes mineral water)`;
+
     const waText = encodeURIComponent(
       `*BALI TOUR RESERVATION - BALIBESTTOUR*\n\n` +
       `📌 *Package:* ${packageTitle}\n` +
@@ -182,9 +204,9 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
       `📅 *Tour Date:* ${fullFormattedDate}\n` +
       `👤 *Lead Guest Name:* ${guestName}\n` +
       `📱 *WhatsApp:* ${whatsappNumber}\n` +
-      `👥 *Number of Guests:* ${guestCount} Person(s) (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})\n` +
+      `👥 *Number of Guests:* ${effectiveGuestCount} Person(s)${pkg.isHoneymoon || isAllInTier ? '' : ` (${carsNeeded} Private AC Car${carsNeeded > 1 ? 's' : ''})`}\n` +
       `📍 *Pickup Location / Hotel:* ${pickupLocation}\n` +
-      `💰 *Estimated Total:* USD $${totalUsdPrice} (${carsNeeded} private car${carsNeeded > 1 ? 's' : ''} up to 10 hours)\n` +
+      `💰 *Estimated Total:* ${rateSummary}\n` +
       (specialNotes ? `📝 *Special Requests:* ${specialNotes}\n\n` : `\n`) +
       `Please check driver availability and confirm this reservation. Thank you!`
     );
@@ -394,6 +416,47 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             {/* TAB 2: GUESTS & CONTACT DETAILS */}
             {activeTab === 'details' && (
               <div className="space-y-4 max-w-xl mx-auto">
+                {/* Package Rate Tier Selector when allInPrice exists */}
+                {pkg.allInPrice && (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTier('car')}
+                      className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
+                        selectedTier === 'car'
+                          ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
+                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                      }`}
+                    >
+                      <div className="text-[10px] font-bold uppercase text-neutral-500">
+                        {isId ? 'Harga 1 • Car Only' : 'Option 1 • Car Only'}
+                      </div>
+                      <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
+                        USD ${pkg.price} <span className="text-[10px] font-normal text-neutral-500">/ car</span>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedTier('all-in');
+                        setGuestCount((prev) => Math.max(2, prev));
+                      }}
+                      className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
+                        selectedTier === 'all-in'
+                          ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600'
+                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100'
+                      }`}
+                    >
+                      <div className="text-[10px] font-bold uppercase text-emerald-700">
+                        {isId ? 'Harga 2 • Inc. Ticket' : 'Option 2 • Inc. Ticket'}
+                      </div>
+                      <div className="text-sm font-extrabold text-neutral-900 mt-0.5">
+                        USD ${pkg.allInPrice} <span className="text-[10px] font-normal text-neutral-500">/ min. 2</span>
+                      </div>
+                    </button>
+                  </div>
+                )}
+
                 {/* Single Guest Counter */}
                 <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
                   <div>
@@ -401,25 +464,29 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
                       {isId ? 'Jumlah Orang / Peserta' : 'Number of Guests'}
                     </div>
                     <div className="text-[11px] text-neutral-500">
-                      {isId ? 'Kapasitas s.d 5 orang per 1 mobil privat' : 'Capacity up to 5 persons per 1 private car'}
+                      {pkg.isHoneymoon
+                        ? (isId ? `Harga paket per 2 orang (${pkg.priceNote})` : `Package rate per 2 persons (${pkg.priceNoteEn})`)
+                        : isAllInTier
+                          ? (isId ? 'Minimal 2 orang (Include Ticket & Mineral Water)' : 'Minimum 2 persons (Includes Ticket & Mineral Water)')
+                          : (isId ? 'Kapasitas s.d 5 orang per 1 mobil privat' : 'Capacity up to 5 persons per 1 private car')}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
-                      onClick={() => setGuestCount((prev) => Math.max(1, prev - 1))}
+                      onClick={() => setGuestCount((prev) => Math.max(isAllInTier ? 2 : 1, prev - 1))}
                       className="w-10 h-10 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 font-bold flex items-center justify-center transition cursor-pointer shadow-xs disabled:opacity-40"
-                      disabled={guestCount <= 1}
+                      disabled={effectiveGuestCount <= (isAllInTier ? 2 : 1)}
                     >
                       <Minus className="w-4 h-4" />
                     </button>
                     <span className="w-8 text-center text-base sm:text-lg font-extrabold text-neutral-900">
-                      {guestCount}
+                      {effectiveGuestCount}
                     </span>
                     <button
                       type="button"
-                      onClick={() => setGuestCount((prev) => Math.min(30, prev + 1))}
+                      onClick={() => setGuestCount((prev) => Math.min(30, Math.max(isAllInTier ? 2 : 1, prev) + 1))}
                       className="w-10 h-10 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center justify-center transition cursor-pointer shadow-xs"
                     >
                       <Plus className="w-4 h-4" />
@@ -502,7 +569,13 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             <div className="flex md:hidden items-center justify-between mb-2.5 px-1 text-xs">
               <div className="flex items-center gap-1.5 text-neutral-600">
                 <Car className="w-4 h-4 text-emerald-600" />
-                <span>{guestCount} org ({carsNeeded} mobil AC)</span>
+                <span>
+                  {pkg.isHoneymoon
+                    ? (isId ? `${effectiveGuestCount} org (3 Hari)` : `${effectiveGuestCount} guests (3 Days)`)
+                    : isAllInTier
+                      ? (isId ? `${effectiveGuestCount} org (Inc. Ticket)` : `${effectiveGuestCount} pax (Inc. Ticket)`)
+                      : `${effectiveGuestCount} org (${carsNeeded} mobil AC)`}
+                </span>
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-neutral-400 mr-1">Total:</span>
@@ -568,7 +641,7 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-neutral-400">{isId ? 'Peserta:' : 'Guests:'}</span>
-                <span className="font-semibold text-white">{guestCount} {isId ? 'Orang' : 'Guests'}</span>
+                <span className="font-semibold text-white">{effectiveGuestCount} {isId ? 'Orang' : 'Guests'}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-neutral-400">{isId ? 'Mobil Privat:' : 'Private Car:'}</span>
@@ -584,7 +657,11 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
             <div className="p-3 bg-emerald-950/60 rounded-2xl border border-emerald-500/30 text-[11px] text-emerald-300 space-y-1">
               <div className="font-bold text-emerald-200 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Private AC Car, Driver & BBM</span>
+                <span>
+                  {isAllInTier
+                    ? 'Private AC Car, Tickets & Mineral Water'
+                    : 'Private AC Car, Driver, BBM & Mineral Water'}
+                </span>
               </div>
               <p className="text-emerald-400/90 text-[10px]">
                 Hotel/villa pick-up & drop-off included.
@@ -601,7 +678,11 @@ export const BookingCalendarModal: React.FC<BookingCalendarModalProps> = ({
               USD ${totalUsdPrice}
             </div>
             <p className="text-[10px] text-neutral-400 mt-0.5">
-              {isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`}
+              {pkg.isHoneymoon
+                ? (isId ? `(3 Hari • ${pkg.priceNote})` : `(3 Days • ${pkg.priceNoteEn})`)
+                : isAllInTier
+                  ? (isId ? `(${effectiveGuestCount} org • Include Ticket)` : `(${effectiveGuestCount} pax • Ticket Included)`)
+                  : (isId ? `(${carsNeeded} mobil s.d 10 jam)` : `(${carsNeeded} car up to 10 hrs)`)}
             </p>
 
             {/* Desktop Sidebar Action Button */}
